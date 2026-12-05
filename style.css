@@ -149,6 +149,7 @@ a{color:inherit}
 .gb__text{resize:vertical;min-height:70px}
 .gb__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .gb__row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.cta__ic{width:20px;height:18px;flex:none;color:var(--ed)}
 .gb__send{animation:none} .gb__send:disabled{opacity:.6;cursor:wait}
 .gb__msg{margin:0;min-height:1.2em;font-size:12px;color:var(--y)}
 

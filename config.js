@@ -7,7 +7,7 @@ window.SITE = {
   status: "almost married",
   // строка под ником на первом экране
   role: ["infosec student @ NTNU", "roblox dev", "gamer"],
-  now: "building AFTER DARK RP",
+  now: "",   // напр. "building AFTER DARK RP" — пусто = не показывать
   classes: ["gamer", "infosec", "roblox dev"],
   about: "// strawberries, games & cosy chaos. invite me to co-op or leave an anonymous comment ↓",
 

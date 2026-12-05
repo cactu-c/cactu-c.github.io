@@ -22,7 +22,9 @@ body{font-size:14px;background-color:var(--bg);background-image:radial-gradient(
 
 /* ---------- первый экран ---------- */
 .hello{padding:32px 36px 28px;min-height:260px}
-.hello__cmd{font-size:clamp(26px,4vw,46px)}
+.hello__cmd{font-size:clamp(22px,3.3vw,42px);white-space:normal;overflow:visible;text-overflow:clip}
+.hello__nick{white-space:nowrap}
+@media (min-width:641px){.hello__role{padding-right:210px}}
 .hello__role{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;font:15px/1.5 var(--sans);color:var(--muted)}
 .hello__role b{color:var(--text);font-weight:600}
 .hello__on{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;font:600 11px var(--mono);letter-spacing:.06em;color:var(--g);border:1px solid rgba(79,214,156,.35);border-radius:999px;background:rgba(79,214,156,.08)}

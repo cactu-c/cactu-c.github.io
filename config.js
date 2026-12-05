@@ -29,7 +29,7 @@ window.SITE = {
     twitch: "https://www.twitch.tv/cactu_c",
     steam: "https://s.team/p/jcbj-jggc/WCWTTJVV",
     youtube: "",   // впиши ссылку, и кнопка появится
-    pinterest: "",
+    pinterest: "https://www.pinterest.com/cactu_c/",
     roblox: "",    // ссылка на твой профиль в Roblox
     github: "",    // пригодится для учёбы/портфолио
   },

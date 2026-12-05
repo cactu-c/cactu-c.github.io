@@ -195,7 +195,7 @@
   if (kiss) {
     const HEART = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#7A1E33" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="#FF6B7A" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/><path fill="#FFD0D6" d="M1 1h1v1H1z"/></svg>';
     let t, busy = false;
-    const img = kiss.querySelector('img'), IDLE = img.getAttribute('src'), KISS = 'assets/gifs/bulma-vegeta-kiss.gif?v=2';
+    const img = kiss.querySelector('img'), IDLE = img.getAttribute('src'), KISS = 'assets/gifs/bulma-vegeta-kiss.gif?v=3';
     new Image().src = KISS;                                              // заранее загрузить
     kiss.addEventListener('click', () => {
       if (busy) return; busy = true;

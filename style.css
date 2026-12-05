@@ -42,8 +42,8 @@ a{color:inherit}
 .veg img{image-rendering:pixelated;transition:transform .1s}
 .veg:hover img{transform:translateY(-2px)}
 .veg.is-ssj img{animation:aura 1.4s ease-in-out infinite}
-.hello__ssj{flex:none;margin-bottom:2px}
-.hello__ssj img{height:clamp(58px,8vw,92px)}
+.hello__couple{flex:none;margin-bottom:-4px}
+.hello__couple img{height:clamp(84px,11vw,130px);image-rendering:pixelated;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
 @keyframes aura{0%,100%{filter:drop-shadow(0 0 2px rgba(245,196,81,.35))}50%{filter:drop-shadow(0 0 9px rgba(245,196,81,.75))}}
 .cursor{display:inline-block;width:.55em;height:.95em;margin-left:6px;vertical-align:-.1em;background:var(--g);animation:blink 1s steps(1) infinite}
 .hello__meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:10px}
@@ -179,7 +179,7 @@ a{color:inherit}
 .kiss.is-on .kiss__bubble{opacity:1;transform:scale(1)}
 .kiss__heart{position:absolute;width:14px;height:12px;pointer-events:none;image-rendering:pixelated;animation:heart-up 1.3s steps(8) forwards}
 @keyframes heart-up{0%{opacity:1;transform:translate(0,0) scale(.6)}20%{transform:translate(var(--hx),-10px) scale(1.2)}100%{opacity:0;transform:translate(calc(var(--hx)*2),-70px) scale(.9)}}
-.corner img{height:150px;image-rendering:pixelated;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.corner img{height:130px;image-rendering:pixelated;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
 .corner figcaption{pointer-events:none;margin-top:-4px;padding:2px 8px;font-size:10px;color:var(--y);background:rgba(11,15,26,.85);border:1px solid var(--line);border-radius:4px}
 
 /* искры по клику */
@@ -201,7 +201,7 @@ a{color:inherit}
   .hello{padding:18px 16px 14px} .hello__cmd{white-space:normal}
   .corner{display:none}
   .scene{height:110px} .scene__goku{height:44px;animation-duration:16s,2.4s}
-  .hello__row{gap:10px} .hello__ssj img{height:64px}
+  .hello__row{gap:10px} .hello__couple img{height:84px}
   .hello__meta{gap:10px} .cta{width:100%;justify-content:center;padding:13px 16px;font-size:15px}
   .hello__meta .balls{margin-left:0}
   .hello__row{padding-right:0} .hello{padding-bottom:16px;min-height:0}

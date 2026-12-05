@@ -31,7 +31,7 @@ a{color:inherit}
 .titlebar__r{margin-left:auto;color:var(--cm);font-size:12px;white-space:nowrap}
 
 /* ---------- приветствие ---------- */
-.hello{position:relative;padding:16px 26px 16px;border-bottom:1px solid var(--line)}
+.hello{position:relative;padding:16px 26px 16px;border-bottom:1px solid var(--line);min-height:236px;display:flex;flex-direction:column;justify-content:flex-end}
 .hello__path{margin:0 0 6px;font-size:12px}
 .hello__cmd{margin:0;font:800 clamp(20px,3.6vw,40px)/1.25 var(--mono);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hello__nick{color:var(--g)}
@@ -49,9 +49,9 @@ a{color:inherit}
 .hello__meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:10px}
 .hello__meta .balls{margin-left:0}
 .hello__meta .cta{margin-left:auto;margin-right:0}
-.hello__point{position:absolute;right:92px;bottom:46px;height:124px;image-rendering:pixelated;pointer-events:none;z-index:2}
-.hello__row{padding-right:150px}
-.cta{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:12.5px;
+.hello__point{position:absolute;right:100px;bottom:56px;height:172px;image-rendering:pixelated;pointer-events:none;z-index:2}
+.hello__row{padding-right:210px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;
   color:var(--ed);background:var(--g);box-shadow:0 0 0 0 rgba(61,220,151,.5);animation:ping 2.4s ease-out infinite;transition:transform .12s}
 .cta:hover,.cta:focus-visible{transform:translateY(-1px);outline:none;background:#5BE8AA}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}70%,100%{box-shadow:0 0 0 10px rgba(61,220,151,0)}}
@@ -192,11 +192,11 @@ a{color:inherit}
   .corner{display:none}
   .scene{height:110px} .scene__goku{height:44px;animation-duration:16s,2.4s}
   .hello__row{gap:10px} .hello__ssj img{height:64px}
-  .hello__meta{gap:10px} .cta{width:100%;justify-content:center;padding:10px 14px;font-size:13px}
+  .hello__meta{gap:10px} .cta{width:100%;justify-content:center;padding:13px 16px;font-size:15px}
   .hello__meta .balls{margin-left:0}
-  .hello__row{padding-right:0} .hello{padding-bottom:16px}
-  .hello__meta .cta{margin-top:70px}
-  .hello__point{height:84px;right:30px;bottom:58px}
+  .hello__row{padding-right:0} .hello{padding-bottom:16px;min-height:0}
+  .hello__meta .cta{margin-top:100px}
+  .hello__point{height:114px;right:34px;bottom:64px}
   .socials a{flex:1 1 calc(50% - 8px);justify-content:flex-start}
   .tile{width:72vw}
   .status{font-size:10px;gap:2px 12px}

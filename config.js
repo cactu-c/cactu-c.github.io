@@ -55,24 +55,6 @@ window.SITE = {
       tags: ["luau", "roblox studio", "npc ai"],
       href: "https://www.roblox.com/games/127291730553878",
     },
-    {
-      name: "backdoor hunt", slug: "backdoor-hunt", status: "done",
-      desc: "found 24 hidden scripts in free-model assets that secretly loaded remote code into my game. traced the launcher chains and quarantined them.",
-      tags: ["infosec", "code review", "roblox"],
-      href: "",
-    },
-    {
-      name: "kids vs online scams", slug: "scam-quiz", status: "school",
-      desc: "uni group project: a presentation + quiz about how children run into scams online and how to spot them.",
-      tags: ["cybersecurity", "teamwork", "quiz"],
-      href: "",
-    },
-    {
-      name: "this site", slug: "cactu-site", status: "live",
-      desc: "a hand-made pixel code editor: anonymous guestbook on supabase, telegram feed that updates itself with github actions.",
-      tags: ["html", "css", "js", "supabase"],
-      href: "https://github.com/cactu-c/cactu-c.github.io",
-    },
   ],
 
   // Анонимные комментарии (гостевая книга) — база Supabase проекта cactu-guestbook.

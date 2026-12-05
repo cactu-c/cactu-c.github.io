@@ -1,6 +1,6 @@
 """Берёт последние посты публичного Telegram-канала (t.me/s/<канал>) и пишет posts.js.
 Фото из постов (и из альбомов) скачиваются в assets/tg/, чтобы не зависеть от ссылок Telegram,
-которые со временем перестают работать. Хранятся последние MAX_PHOTOS фото.
+которые со временем перестают работать. Для превью берётся первое фото поста, хранятся последние MAX_PHOTOS.
 Запускается GitHub Action'ом по расписанию. Только стандартная библиотека Python."""
 import html
 import json
@@ -10,7 +10,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 MAX_POSTS = 20
-MAX_PHOTOS = 24
+MAX_PHOTOS = 10
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TG = ROOT / "assets" / "tg"
@@ -72,7 +72,7 @@ posts = list(reversed(posts))[:MAX_POSTS]  # новые сверху
 keep, left = set(), MAX_PHOTOS
 for p in posts:
     local = []
-    for i, url in enumerate(p["photos"]):
+    for i, url in enumerate(p["photos"][:1]):  # для превью нужно только первое фото
         if left <= 0:
             break
         ext = ".jpg" if not re.search(r"\.(png|webp)(\?|$)", url) else "." + re.search(r"\.(png|webp)", url).group(1)

@@ -97,44 +97,6 @@
   if (ch) { const m = $('tgMore'); m.href = `https://t.me/${ch}`; m.hidden = false; }
   if (!(P.posts || []).length) log.appendChild(el('li', 'cm', '// no posts yet'));
 
-  // ---- photos/ (из телеграм-канала) + просмотр крупно ----
-  const pics = $('pics');
-  const all = [];
-  (P.posts || []).forEach((p) => postPhotos(p).forEach((src) => all.push({ src, p })));
-  all.splice(24);
-  all.forEach(({ src, p }, i) => {
-    const b = el('button', 'pic'); b.type = 'button';
-    b.setAttribute('aria-label', 'open photo ' + (i + 1));
-    const img = el('img'); img.src = safeUrl(src); img.alt = (p.text || '').slice(0, 80); img.loading = 'lazy';
-    b.appendChild(img); b.appendChild(el('span', 'pic__cap', fmt(p.date).slice(0, 10)));
-    b.addEventListener('click', () => openPic(i));
-    pics.appendChild(b);
-  });
-  if (!all.length) $('photos').hidden = true;
-  let lb = null, cur = 0;
-  function openPic(i) {
-    cur = (i + all.length) % all.length;
-    const { src, p } = all[cur];
-    if (!lb) {
-      lb = el('div', 'lb'); lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'photo');
-      lb.innerHTML = '<figure class="lb__box"><img class="lb__img" alt=""><figcaption class="lb__cap"><span class="lb__txt"></span><a class="lb__go">open post ↗</a></figcaption></figure><button class="lb__nav lb__prev" type="button" aria-label="previous">◀</button><button class="lb__nav lb__next" type="button" aria-label="next">▶</button><button class="lb__x" type="button" aria-label="close">esc ✕</button>';
-      document.body.appendChild(lb);
-      lb.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === lb || e.target.closest('.lb__x')) closePic(); });
-      lb.querySelector('.lb__prev').addEventListener('click', () => openPic(cur - 1));
-      lb.querySelector('.lb__next').addEventListener('click', () => openPic(cur + 1));
-      document.addEventListener('keydown', (e) => {
-        if (!lb || lb.hidden) return;
-        if (e.key === 'Escape') closePic(); else if (e.key === 'ArrowLeft') openPic(cur - 1); else if (e.key === 'ArrowRight') openPic(cur + 1);
-      });
-    }
-    lb.hidden = false; document.body.classList.add('lb-open');
-    const im = lb.querySelector('.lb__img'); im.src = safeUrl(src); im.alt = (p.text || '').slice(0, 80);
-    lb.querySelector('.lb__txt').textContent = '[' + fmt(p.date) + '] ' + (p.text || '');
-    ext(lb.querySelector('.lb__go'), p.url);
-    lb.querySelector('.lb__x').focus();
-  }
-  function closePic() { if (lb) { lb.hidden = true; document.body.classList.remove('lb-open'); } }
-
   // ---- projects/ ----
   const proj = $('proj');
   const ST = { live: '● live', wip: '◐ wip', done: '✓ done', school: '✎ school' };

@@ -2,7 +2,7 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-05T15:50:59.276004+00:00",
+  "updated": "2026-12-05T15:58:21.633202+00:00",
   "posts": [
     {
       "date": "2026-12-04T19:56:42+00:00",
@@ -132,38 +132,30 @@ window.POSTS = {
     {
       "date": "2026-10-29T16:24:14+00:00",
       "text": "Боже я в восторге от игры но ман скай, реально такой шедевр еще придумать надо\n\nК лову это Мартин летит спасать меня и Софию   \n\nХе-хе я старалась 😇",
-      "photos": [
-        "assets/tg/1056-1.jpg"
-      ],
+      "photos": [],
       "url": "https://t.me/MartinsMommy/1056",
-      "photo": "assets/tg/1056-1.jpg"
+      "photo": ""
     },
     {
       "date": "2026-10-28T00:55:43+00:00",
       "text": "https://youtu.be/j7K6FC_psGc?is=-tFuUnGfN2T0_fSB\n\n\nРебят…. Райан Гослинг выпустил песню у себя спустя афигеть как много лет, в такой же стилистике как и тогда. У меня что в жизни все вообще налаживается будет??? Можно так дальше???\n\nОн выпустил песню от лица death man’s bones 🥹\n\nБлагодаря ему я смогу вернуться в лето 23-го 🥰",
-      "photos": [
-        "assets/tg/1054-1.jpg"
-      ],
+      "photos": [],
       "url": "https://t.me/MartinsMommy/1054",
-      "photo": "assets/tg/1054-1.jpg"
+      "photo": ""
     },
     {
       "date": "2026-10-24T21:18:29+00:00",
       "text": "26 лет назад в этот день вышла «Hybrid Theory» от Linkin Park. Именно на этой пластинке «In The End», которая разорвала весь мир.",
-      "photos": [
-        "assets/tg/1053-1.jpg"
-      ],
+      "photos": [],
       "url": "https://t.me/MartinsMommy/1053",
-      "photo": "assets/tg/1053-1.jpg"
+      "photo": ""
     },
     {
       "date": "2026-10-19T13:38:39+00:00",
       "text": "моя пикми террария",
-      "photos": [
-        "assets/tg/1051-1.jpg"
-      ],
+      "photos": [],
       "url": "https://t.me/MartinsMommy/1051",
-      "photo": "assets/tg/1051-1.jpg"
+      "photo": ""
     }
   ]
 };

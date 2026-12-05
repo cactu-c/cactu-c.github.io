@@ -195,11 +195,11 @@
   if (kiss) {
     const HEART = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#7A1E33" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="#FF6B7A" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/><path fill="#FFD0D6" d="M1 1h1v1H1z"/></svg>';
     let t, busy = false;
-    const img = kiss.querySelector('img'), IDLE = img.getAttribute('src'), KISS = 'assets/gifs/bulma-vegeta-kiss.gif';
+    const img = kiss.querySelector('img'), IDLE = img.getAttribute('src'), KISS = 'assets/gifs/bulma-vegeta-kiss.gif?v=2';
     new Image().src = KISS;                                              // заранее загрузить
     kiss.addEventListener('click', () => {
       if (busy) return; busy = true;
-      img.src = KISS + '?t=' + Date.now();                                // наклон, поцелуй и обратно (~2.4 c)
+      img.src = KISS + '&t=' + Date.now();                                // наклон, поцелуй и обратно (~2.4 c)
       setTimeout(() => { img.src = IDLE; busy = false; }, 2380);
       setTimeout(() => { kiss.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => kiss.classList.remove('is-on'), 1500); }, 520);
       const k = img.clientHeight / 246;                                   // щека Бульмы в координатах гифки ≈ (48,62)

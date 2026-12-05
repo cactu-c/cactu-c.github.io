@@ -84,3 +84,19 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;
 
 @media (max-width:640px){body::after{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.rv,.pop-in,.code .ln{opacity:1!important;transform:none!important}.ide::before{display:none}.boot{display:none}}
+
+/* ---------- Веджита над кнопкой: клик = фраза в пиксельном окне ---------- */
+.point-hit{position:absolute;left:50%;bottom:calc(100% + 4px);width:130px;height:150px;transform:translateX(-50%);z-index:3;padding:0;border:0;background:none;cursor:pointer}
+.point-hit:focus-visible{outline:2px dashed var(--y);outline-offset:2px}
+.hello__point.is-hop{animation:veg-hop .35s steps(3)}
+@keyframes veg-hop{50%{transform:translate(-50%,8px)}}
+.vsay{position:absolute;right:calc(50% + 62px);bottom:calc(100% + 70px);z-index:4;width:min(250px,62vw);padding:16px 12px 12px;
+  font:9px/1.8 var(--px);color:#0B0F1A;background:#F4F7FC;border:3px solid #0B0F1A;
+  box-shadow:0 0 0 3px #F4F7FC,0 0 0 6px #0B0F1A,6px 6px 0 6px rgba(0,0,0,.45);
+  opacity:0;transform:scale(.3);transform-origin:100% 100%;transition:opacity .12s,transform .2s steps(4);pointer-events:none}
+.vsay.is-on{opacity:1;transform:scale(1)}
+.vsay__name{position:absolute;left:8px;top:-14px;padding:3px 7px;font:8px var(--px);color:#F5C451;background:#1D3E9A;border:3px solid #0B0F1A}
+.vsay__txt{display:block;min-height:3.6em}
+.vsay__more{position:absolute;right:8px;bottom:4px;font-size:8px;color:#FF6B7A;animation:blink .6s steps(1) infinite}
+.vsay::after{content:'';position:absolute;right:-17px;bottom:16px;width:12px;height:14px;background:#0B0F1A;clip-path:polygon(0 0,100% 50%,0 100%)}
+@media (max-width:640px){.point-hit{left:62%;width:96px;height:100px}.vsay{right:calc(38% + 44px);bottom:calc(100% + 40px)}}

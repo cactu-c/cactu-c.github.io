@@ -183,7 +183,47 @@
     upd();
   }
 
+
+  // ---------- 7. Веджита над кнопкой говорит фирменные фразы ----------
+  function vegetaTalk() {
+    const wrap = $('.cta-wrap'), pic = $('.hello__point');
+    if (!wrap || !pic) return;
+    const LINES = [
+      "I am the prince of all Saiyans!",
+      "It's over 9000!!",
+      "Kakarot!! ...hmph.",
+      "Final Flash!!",
+      "Big Bang Attack!",
+      "Galick Gun... FIRE!",
+      "Tch. Don't touch me, earthling.",
+      "Leave a comment. That's an order.",
+      "Bulma! Where's my dinner?",
+      "Train harder. Then come back.",
+    ];
+    let order = [], typer, hideT;
+    const next = () => { if (!order.length) order = LINES.map((l) => l).sort(() => Math.random() - .5); return order.pop(); };
+    const hit = document.createElement('button');
+    hit.type = 'button'; hit.className = 'point-hit'; hit.setAttribute('aria-label', 'Talk to Vegeta'); hit.title = 'talk to Vegeta';
+    const box = document.createElement('div'); box.className = 'vsay'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    box.innerHTML = '<span class="vsay__name">VEGETA</span><span class="vsay__txt"></span><span class="vsay__more" aria-hidden="true">\u25BC</span>';
+    wrap.appendChild(hit); wrap.appendChild(box);
+    const txt = $('.vsay__txt', box), more = $('.vsay__more', box);
+    hit.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const line = next();
+      clearInterval(typer); clearTimeout(hideT);
+      pic.classList.remove('is-hop'); void pic.offsetWidth; pic.classList.add('is-hop');
+      box.classList.add('is-on'); more.hidden = true;
+      if (reduce) { txt.textContent = line; more.hidden = false; }
+      else {
+        let i = 0; txt.textContent = '';
+        typer = setInterval(() => { txt.textContent = line.slice(0, ++i); if (i >= line.length) { clearInterval(typer); more.hidden = false; } }, 38);
+      }
+      hideT = setTimeout(() => box.classList.remove('is-on'), 3200 + line.length * 40);
+    });
+  }
+
   // ---------- запуск ----------
-  ki(); reveal(); tilt(); scrollUi();
+  ki(); reveal(); tilt(); scrollUi(); vegetaTalk();
   boot(typeTitle);
 })();

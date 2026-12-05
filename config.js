@@ -44,6 +44,34 @@ window.SITE = {
     { title: "Twitch", note: "live", href: "https://www.twitch.tv/cactu_c", icon: "twitch" },
   ],
 
+  // projects/  — status: "live" | "wip" | "done" | "school". href пусто = без кнопки.
+  projects: [
+    {
+      name: "AFTER DARK RP", slug: "after-dark", status: "live",
+      desc: "roleplay town on roblox: a rainy-night bar, NPCs with their own daily routines, dialogues in 4 languages, shops, coins & a weather system.",
+      tags: ["luau", "roblox studio", "npc ai"],
+      href: "https://www.roblox.com/games/127291730553878",
+    },
+    {
+      name: "backdoor hunt", slug: "backdoor-hunt", status: "done",
+      desc: "found 24 hidden scripts in free-model assets that secretly loaded remote code into my game. traced the launcher chains and quarantined them.",
+      tags: ["infosec", "code review", "roblox"],
+      href: "",
+    },
+    {
+      name: "kids vs online scams", slug: "scam-quiz", status: "school",
+      desc: "uni group project: a presentation + quiz about how children run into scams online and how to spot them.",
+      tags: ["cybersecurity", "teamwork", "quiz"],
+      href: "",
+    },
+    {
+      name: "this site", slug: "cactu-site", status: "live",
+      desc: "a hand-made pixel code editor: anonymous guestbook on supabase, telegram feed that updates itself with github actions.",
+      tags: ["html", "css", "js", "supabase"],
+      href: "https://github.com/cactu-c/cactu-c.github.io",
+    },
+  ],
+
   // Анонимные комментарии (гостевая книга) — база Supabase проекта cactu-guestbook.
   // Ключ publishable — публичный, так и задумано. Комментарии видны сразу;
   // скрыть один: approved = false в таблице comments (Supabase → Table Editor), или удалить строку.

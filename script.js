@@ -92,6 +92,26 @@
   if (ch) { const m = $('tgMore'); m.href = `https://t.me/${ch}`; m.hidden = false; }
   if (!(P.posts || []).length) log.appendChild(el('li', 'cm', '// no posts yet'));
 
+  // ---- projects/ ----
+  const proj = $('proj');
+  const ST = { live: '● live', wip: '◐ wip', done: '✓ done', school: '✎ school' };
+  (S.projects || []).forEach((p) => {
+    const st = ST[p.status] ? p.status : 'wip';
+    const card = el('article', 'pj pj--' + st);
+    const top = el('div', 'pj__top');
+    top.appendChild(span('pj__path', '~/projects/' + (p.slug || '')));
+    top.appendChild(span('pj__st', ST[st]));
+    card.appendChild(top);
+    card.appendChild(el('h3', 'pj__name', p.name || ''));
+    if (p.desc) card.appendChild(el('p', 'pj__desc', p.desc));
+    const tags = el('ul', 'pj__tags');
+    (p.tags || []).forEach((t) => tags.appendChild(el('li', null, t)));
+    card.appendChild(tags);
+    if (p.href) { const a = el('a', 'pj__go', 'open ↗'); ext(a, p.href); card.appendChild(a); }
+    proj.appendChild(card);
+  });
+  if (!proj.children.length) $('projects').hidden = true;
+
   // ---- dragon_ball/ ----
   const reel = $('reel');
   (S.gifs || []).filter(Boolean).forEach((g) => {

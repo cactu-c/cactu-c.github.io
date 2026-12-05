@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612051701">
-  <link rel="stylesheet" href="fx.css?v=202612051701">
+  <link rel="stylesheet" href="style.css?v=202612051800">
+  <link rel="stylesheet" href="fx.css?v=202612051800">
+  <link rel="stylesheet" href="polish.css?v=202612051800">
 </head>
 <body>
   <div class="ide" id="top">
@@ -22,9 +23,9 @@
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <nav class="tabs" aria-label="Sections">
         <a class="tab is-on" href="#top">index.html</a>
+        <a class="tab" href="#projects">projects/</a>
         <a class="tab" href="#links">links.json</a>
         <a class="tab" href="#posts">telegram.log</a>
-        <a class="tab" href="#projects">projects/</a>
         <a class="tab" href="#db">my interests</a>
         <a class="tab" href="#guestbook">guestbook.log</a>
       </nav>
@@ -37,11 +38,19 @@
         <button class="kiss hello__couple" type="button" aria-label="send love" title="click me ♥" data-kiss="assets/gifs/bv-close-kiss.gif?v=1" data-h="177" data-cx="62" data-cy="78"><img src="assets/gifs/bv-close-still.gif?v=1" alt=""><span class="kiss__bubble" aria-hidden="true">chu~</span></button>
         <h1 class="hello__cmd"><span class="g">&gt;</span> hello its me <span class="hello__nick" id="nick">cactu_c</span><span class="cursor" aria-hidden="true"></span></h1>
       </div>
+      <p class="hello__role" id="role"><span class="hello__on"><i></i>ONLINE</span></p>
       <div class="hello__meta">
+        <a class="btn2" href="#projects">my projects <span class="arr">↓</span></a>
         <span class="cm" id="tagline">// strawberries · games · cosy chaos</span>
         <span class="cta-wrap"><img class="hello__point" src="assets/gifs/vegeta-point.gif?v=6" alt="" aria-hidden="true"><a class="cta" href="#guestbook"><svg class="cta__ic" viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h8v1h1v1h1v5h-1v1h-1v1H5v1H4v1H3V8H2V7H1V6H0V2h1V1h1z"/><path fill="#3DDC97" d="M3 3h1v1H3zM6 3h1v1H6zM9 3h1v1H9z"/></svg> leave a comment</a></span>
       </div>
     </header>
+
+    <!-- ===== проекты ===== -->
+    <section class="file file--wide" id="projects" aria-labelledby="f6">
+      <h2 class="file__tab" id="f6"><span class="c">~</span> projects/ <span class="cm">· things i build</span></h2>
+      <div class="proj" id="proj"></div>
+    </section>
 
     <!-- ===== три файла ===== -->
     <main class="grid">
@@ -82,12 +91,6 @@
         <a class="more" id="tgMore" href="#" target="_blank" rel="noopener" hidden>open channel ↗</a>
       </section>
     </main>
-
-    <!-- ===== проекты ===== -->
-    <section class="file file--wide" id="projects" aria-labelledby="f6">
-      <h2 class="file__tab" id="f6"><span class="c">~</span> projects/ <span class="cm">· things i build</span></h2>
-      <div class="proj" id="proj"></div>
-    </section>
 
     <!-- ===== гифки ===== -->
     <section class="file file--wide" id="db" aria-labelledby="f4">
@@ -135,10 +138,10 @@
     <button class="veg" type="button" aria-label="Turn Vegeta Super Saiyan" title="click me!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
   </figure>
 
-  <script src="config.js?v=202612051701"></script>
-  <script src="posts.js?v=202612051701"></script>
-  <script src="script.js?v=202612051701"></script>
-  <script src="secrets.js?v=202612051701"></script>
-  <script src="fx.js?v=202612051701"></script>
+  <script src="config.js?v=202612051800"></script>
+  <script src="posts.js?v=202612051800"></script>
+  <script src="script.js?v=202612051800"></script>
+  <script src="secrets.js?v=202612051800"></script>
+  <script src="fx.js?v=202612051800"></script>
 </body>
 </html>

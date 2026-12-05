@@ -34,6 +34,11 @@
   const nick = S.nick || 'cactu_c';
   $('nick').textContent = nick; $('hudNick').textContent = nick;
   if (S.tagline) $('tagline').textContent = S.tagline;
+  const role = $('role');
+  if (role) {
+    (S.role || []).forEach((r, i) => { if (i) role.appendChild(span('hello__sep', '·')); role.appendChild(el('b', null, r)); });
+    if (S.now) { role.appendChild(span('hello__sep', '·')); role.appendChild(span('hello__now', S.now)); }
+  }
   $('about').textContent = S.about || '';
   $('year').textContent = new Date().getFullYear();
   if (S.avatar) { const a = $('avatar'); a.querySelector('svg')?.remove(); const img = el('img'); img.src = S.avatar; img.alt = nick; a.prepend(img); }

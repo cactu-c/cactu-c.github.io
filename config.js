@@ -39,7 +39,7 @@ window.SITE = {
   // links.json
   cards: [
     { title: "AlmostMrs ~", note: "our story", href: "https://t.me/MartinsMommy", icon: "heart", hl: true },
-    { title: "YKMET: Улицы | BTD RP", note: "play on roblox", href: "https://www.roblox.com/games/127291730553878", icon: "roblox" },
+    { title: "AFTER DARK RP server", note: "play on roblox", href: "https://www.roblox.com/games/127291730553878", icon: "roblox" },
     { title: "Add me on Steam", note: "co-op?", href: "https://s.team/p/jcbj-jggc/WCWTTJVV", icon: "steam" },
     { title: "Twitch", note: "live", href: "https://www.twitch.tv/cactu_c", icon: "twitch" },
   ],

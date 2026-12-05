@@ -155,7 +155,7 @@
       setTimeout(() => {
         img.src = toSsj ? VEG.ssj : VEG.base;
         btn.classList.toggle('is-ssj', toSsj);
-        btn.setAttribute('aria-label', toSsj ? 'Вернуть Веджиту в обычную форму' : 'Превратить Веджиту в Super Saiyan');
+        btn.setAttribute('aria-label', toSsj ? 'Turn Vegeta back to normal' : 'Turn Vegeta Super Saiyan');
         busy = false;
       }, toSsj ? UP_MS : DOWN_MS);
     });

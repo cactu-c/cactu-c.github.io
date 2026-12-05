@@ -6,7 +6,7 @@ window.SITE = {
   tagline: "// strawberries · games · cosy chaos",
   status: "almost married",
   classes: ["gamer", "infosec", "roblox dev"],
-  about: "// клубнички, игры и уютный хаос. зови в коопчик или оставь анонимный коммент ↓",
+  about: "// strawberries, games & cosy chaos. invite me to co-op or leave an anonymous comment ↓",
 
   // Фото-аватар: положи файл в assets/photos/ и впиши имя. Пусто = рисованный кактус.
   avatar: "assets/photos/me.jpg",

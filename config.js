@@ -1,0 +1,61 @@
+// ============================================================
+//  🌵 НАСТРОЙКИ САЙТА — меняй всё здесь, остальные файлы трогать не нужно
+// ============================================================
+window.SITE = {
+  nick: "cactu_c",
+  tagline: "// strawberries · games · cosy chaos",
+  status: "almost married",
+  classes: ["gamer", "infosec", "roblox dev"],
+  about: "// клубнички, игры и уютный хаос. зови в коопчик или оставь анонимный коммент ↓",
+
+  // Фото-аватар: положи файл в assets/photos/ и впиши имя. Пусто = рисованный кактус.
+  avatar: "assets/photos/me.jpg",
+
+  // Telegram-КАНАЛ для ленты постов (публичный, без @). Пусто = примеры.
+  telegramChannel: "MartinsMommy",
+
+  // Соцсети (иконки). Пустая ссылка = иконка не показывается.
+  socials: {
+    discord: "https://discord.gg/5zg8QHwAd6",
+    telegram: "https://t.me/MartinsMommy",
+    instagram: "https://www.instagram.com/cactu_cz/",
+    tiktok: "https://www.tiktok.com/@cactu_c",
+    twitch: "https://www.twitch.tv/cactu_c",
+    steam: "https://s.team/p/jcbj-jggc/WCWTTJVV",
+    youtube: "",   // впиши ссылку, и кнопка появится
+    pinterest: "",
+    roblox: "",    // ссылка на твой профиль в Roblox
+    github: "",    // пригодится для учёбы/портфолио
+  },
+
+  // Твой Discord-сервер (значок берётся с серверов Discord)
+  discord: {
+    name: "Клубнички и Cосиски",
+    meta: "discord server · 41 members",
+    href: "https://discord.gg/5zg8QHwAd6",
+    icon: "https://cdn.discordapp.com/icons/1330602465438994493/906fd21a939204dde5f02e47d31b7e1d.png?size=128",
+  },
+
+  // links.json
+  cards: [
+    { title: "AlmostMrs ~", note: "our story", href: "https://t.me/MartinsMommy", icon: "heart", hl: true },
+    { title: "YKMET: Улицы | BTD RP", note: "play on roblox", href: "https://www.roblox.com/games/127291730553878", icon: "roblox" },
+    { title: "Add me on Steam", note: "co-op?", href: "https://s.team/p/jcbj-jggc/WCWTTJVV", icon: "steam" },
+    { title: "Twitch", note: "live", href: "https://www.twitch.tv/cactu_c", icon: "twitch" },
+  ],
+
+  // Анонимные комментарии (гостевая книга) через Cusdis — бесплатно, с модерацией.
+  // Зарегистрируйся на cusdis.com → New website → скопируй App ID сюда.
+  comments: {
+    cusdisAppId: "", // например "a1b2c3d4-...."
+    pageId: "guestbook",
+  },
+
+  // my_interests/  — свой файл: { src, name, px:true если уже пиксельная }, с GIPHY: { giphy: "ID", name }
+  gifs: [
+    { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "bulma vs vegeta", px: true },
+    { src: "assets/gifs/devil-may-cry-px.gif", name: "devil may cry", px: true },
+    { src: "assets/gifs/graveyard-fight-px.gif", name: "chainsaw man", px: true },
+    { src: "assets/gifs/night-scene-px.gif", name: "fallout", px: true },
+  ],
+};

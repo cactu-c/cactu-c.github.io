@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cactu_c · hello its me</title>
+  <meta name="description" content="> hello its me cactu_c">
+  <meta property="og:title" content="cactu_c">
+  <meta property="og:description" content="> hello its me cactu_c">
+  <meta name="theme-color" content="#0B0F1A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Cpath fill='%233DDC97' d='M7 2h2v12H7zM4 6h1v3h2v1H4zM11 5h1v4H9V8h2z'/%3E%3Cpath fill='%23FF6B7A' d='M7 1h2v1H7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ide" id="top">
+    <!-- ===== окно редактора ===== -->
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <nav class="tabs" aria-label="Разделы">
+        <a class="tab is-on" href="#top">index.html</a>
+        <a class="tab" href="#links">links.json</a>
+        <a class="tab" href="#posts">telegram.log</a>
+        <a class="tab" href="#db">my interests</a>
+        <a class="tab" href="#guestbook">guestbook.log</a>
+      </nav>
+      <span class="titlebar__r">cactu_c · zsh</span>
+    </div>
+
+    <!-- ===== приветствие ===== -->
+    <header class="hello">
+      <div class="hello__row">
+        <button class="veg hello__ssj" type="button" aria-label="Превратить Веджиту в Super Saiyan" title="кликни!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
+        <h1 class="hello__cmd"><span class="g">&gt;</span> hello its me <span class="hello__nick" id="nick">cactu_c</span><span class="cursor" aria-hidden="true"></span></h1>
+      </div>
+      <div class="hello__meta">
+        <span class="cm" id="tagline">// strawberries · games · cosy chaos</span>
+        <span class="balls" title="dragon balls: 7/7" aria-label="собрано 7 из 7 драконьих жемчужин"><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i><i data-s="5"></i><i data-s="6"></i><i data-s="7"></i><b>7/7</b></span>
+        <a class="cta" href="#guestbook"><span aria-hidden="true">💬</span> оставить комментарий</a>
+      </div>
+      <img class="hello__point" src="assets/gifs/vegeta-point.gif?v=4" alt="" aria-hidden="true">
+    </header>
+
+    <!-- ===== три файла ===== -->
+    <main class="grid">
+      <section class="file" aria-labelledby="f1">
+        <h2 class="file__tab" id="f1"><span class="v">JS</span> player.js</h2>
+        <div class="player">
+          <div class="avatar" id="avatar">
+            <svg class="pxcactus" viewBox="0 0 16 20" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#FF6B7A" d="M7 0h2v1H7zM6 1h1v1H6zM9 1h1v1H9z"/>
+              <path fill="#2E9E6E" d="M6 2h4v12H6zM2 6h2v4h2v1H2zM12 5h2v5h-4V9h2z"/>
+              <path fill="#3DDC97" d="M7 3h1v10H7zM3 6h1v3H3zM12 5h1v3h-1z"/>
+              <path fill="#0B0F1A" d="M7 6h1v1H7zM9 6h1v1H9zM7 8h3v1H7z"/>
+              <path fill="#FFB3BC" d="M6 7h1v1H6zM10 7h1v1h-1z"/>
+              <path fill="#C2774A" d="M4 14h8v1H4zM5 15h6v4H5z"/>
+              <path fill="#8A4F2E" d="M5 18h6v1H5z"/>
+            </svg>
+          </div>
+          <pre class="code" id="playerCode"></pre>
+        </div>
+        <p class="cm about" id="about"></p>
+        <div class="socials" id="socials"></div>
+      </section>
+
+      <section class="file" id="links" aria-labelledby="f2">
+        <h2 class="file__tab" id="f2"><span class="y">{}</span> links.json</h2>
+        <a class="discord" id="discord" href="#" target="_blank" rel="noopener">
+          <img id="dcIcon" src="" alt="">
+          <span><b id="dcName">Discord</b><small id="dcMeta">server</small></span>
+          <span class="discord__join">join ↗</span>
+        </a>
+        <ul class="links" id="menu"></ul>
+      </section>
+
+      <section class="file" id="posts" aria-labelledby="f3">
+        <h2 class="file__tab" id="f3"><span class="m">●</span> telegram.log <span class="live">tail -f</span></h2>
+        <ol class="log" id="scores"></ol>
+        <p class="cm" id="demoBadge" hidden>// demo · впиши канал в config.js</p>
+        <a class="more" id="tgMore" href="#" target="_blank" rel="noopener" hidden>open channel ↗</a>
+      </section>
+    </main>
+
+    <!-- ===== гифки ===== -->
+    <section class="file file--wide" id="db" aria-labelledby="f4">
+      <h2 class="file__tab" id="f4"><span class="o">▸</span> my interests <span class="cm">· anime · games · dragon ball</span></h2>
+      <div class="reel" id="reel"></div>
+    </section>
+
+    <!-- ===== гостевая книга ===== -->
+    <section class="file file--wide" id="guestbook" aria-labelledby="f5">
+      <h2 class="file__tab" id="f5"><span class="g">#</span> guestbook.log <span class="cm">· комментарии · анонимно</span></h2>
+      <div id="cusdis_thread"></div>
+      <div class="gb-off" id="gbOff">
+        <p>💬 Здесь можно будет оставить <b>анонимный комментарий</b>: без регистрации, просто текст.</p>
+        <p class="cm">// скоро откроется ✨</p>
+      </div>
+    </section>
+
+    <!-- ===== Kame House (дорисованная панорама) ===== -->
+    <div class="scene" aria-hidden="true"><img class="scene__bg" src="assets/gifs/kame-house-wide.gif" alt=""><img class="scene__goku" src="assets/gifs/goku-nimbus.gif" alt=""></div>
+
+    <!-- ===== статус-бар ===== -->
+    <footer class="status">
+      <span class="status__main">⎇ main</span>
+      <span>1UP <b id="hudNick">cactu_c</b></span>
+      <span>HI-SCORE <b class="y" id="power">0</b></span>
+      <span class="blink">INSERT COIN</span>
+      <span class="status__sp"></span>
+      <span>made with love &amp; strawberries</span>
+      <span class="mut">kame house art: @igorsandman</span>
+      <span>© <span id="year"></span></span>
+    </footer>
+  </div>
+
+  <!-- Веджита в углу -->
+  <figure class="corner">
+    <button class="veg" type="button" aria-label="Превратить Веджиту в Super Saiyan" title="кликни!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
+    <figcaption>click me</figcaption>
+  </figure>
+
+  <script src="config.js"></script>
+  <script src="posts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+(() => {
+  const S = window.SITE || {};
+  const P = window.POSTS || { posts: [] };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const ICONS = {
+    discord: 'M8 4c-2 .4-3.5 1-4.5 2C2 9 1.8 13 2 17c1.3 1.5 3 2.3 5 3l1-2M16 4c2 .4 3.5 1 4.5 2 1.5 3 1.7 7 1.5 11-1.3 1.5-3 2.3-5 3l-1-2M7 17c3 1.3 7 1.3 10 0M9 12h.01M15 12h.01',
+    telegram: 'M21 4 3 11l6 2.5M21 4l-3.5 16L9 13.5M21 4 9 13.5v5.5l3-3.5',
+    instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.5 6.5h.01',
+    tiktok: 'M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5',
+    twitch: 'M4 3h17v11l-4 4h-4l-3 3H8v-3H4zM11 8v4M16 8v4',
+    steam: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3.5 14l5 2a2.5 2.5 0 1 0 4-2.5l2-3.5',
+    roblox: 'M6.5 2.5 21.5 6.5 17.5 21.5 2.5 17.5zM10.5 9.5l4 1-1 4-4-1z',
+    ask: 'M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.5 2c-.5.2-.5.6-.5 1M12 14h.01',
+    heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    youtube: 'M3 8c0-1.7 1.3-3 3-3h12c1.7 0 3 1.3 3 3v8c0 1.7-1.3 3-3 3H6c-1.7 0-3-1.3-3-3zM10 9l5 3-5 3z',
+    pinterest: 'M12 3a9 9 0 0 0-3.3 17.4M12 3a9 9 0 0 1 0 18M10.5 21l2-8.5M10 9.5a3 3 0 1 1 3.5 4.3',
+    github: 'M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+  };
+  const svg = (name) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg');
+    [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.8'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']].forEach(([k, v]) => s.setAttribute(k, v));
+    const p = document.createElementNS(ns, 'path'); p.setAttribute('d', ICONS[name] || ICONS.heart); s.appendChild(p);
+    return s;
+  };
+  const safeUrl = (u) => (/^(https?:|mailto:|#|assets\/)/i.test(u || '') ? u : '#');
+  const ext = (a, url) => { a.href = safeUrl(url); if (/^https?:/i.test(url || '')) { a.target = '_blank'; a.rel = 'noopener'; } };
+  const span = (cls, t) => el('span', cls, t);
+
+  // ---- hello ----
+  const nick = S.nick || 'cactu_c';
+  $('nick').textContent = nick; $('hudNick').textContent = nick;
+  if (S.tagline) $('tagline').textContent = S.tagline;
+  $('about').textContent = S.about || '';
+  $('year').textContent = new Date().getFullYear();
+  if (S.avatar) { const a = $('avatar'); a.querySelector('svg')?.remove(); const img = el('img'); img.src = S.avatar; img.alt = nick; a.prepend(img); }
+
+  // ---- player.js (подсветка синтаксиса руками) ----
+  const code = $('playerCode');
+  const line = (...parts) => { const l = span('ln'); parts.forEach((p) => l.append(typeof p === 'string' ? p : p)); code.appendChild(l); };
+  const str = (t) => span('s', `"${t}"`);
+  line(span('k', 'const'), ' player = ', span('p', '{'));
+  line('  ', span('key', 'name'), span('p', ': '), str(nick), span('p', ','));
+  line('  ', span('key', 'status'), span('p', ': '), str(S.status || ''), span('p', ','));
+  const cl = span(); cl.append(span('p', '['));
+  (S.classes || []).forEach((c, i) => { if (i) cl.append(span('p', ', ')); cl.append(str(c)); });
+  cl.append(span('p', ']'));
+  line('  ', span('key', 'class'), span('p', ': '), cl, span('p', ','));
+  line('  ', span('key', 'hp'), span('p', ': '), span('m', '"♥♥♥♥♥"'), span('p', ','));
+  const pw = span('n', '0');
+  line('  ', span('key', 'power'), span('p', ': '), pw, span('p', ','));
+  line(span('p', '};'));
+  let n = 0;
+  const hud = $('power');
+  const pt = setInterval(() => { n = Math.min(9001, n + 211); pw.textContent = n; hud.textContent = String(n).padStart(6, '0'); if (n >= 9001) { pw.textContent = '9001 // over 9000!'; clearInterval(pt); } }, reduce ? 1 : 25);
+
+  const so = $('socials');
+  Object.entries(S.socials || {}).forEach(([k, url]) => {
+    if (!url) return;
+    const NAMES = { discord: 'Discord', telegram: 'Telegram', instagram: 'Instagram', tiktok: 'TikTok', twitch: 'Twitch', steam: 'Steam', youtube: 'YouTube', pinterest: 'Pinterest', roblox: 'Roblox', github: 'GitHub' };
+    const a = el('a'); ext(a, url); a.dataset.k = k; a.appendChild(svg(k)); a.appendChild(span(null, NAMES[k] || k)); so.appendChild(a);
+  });
+
+  // ---- discord ----
+  const D = S.discord;
+  if (D) { const a = $('discord'); ext(a, D.href); $('dcName').textContent = D.name; $('dcMeta').textContent = D.meta || ''; const ic = $('dcIcon'); ic.src = D.icon || ''; ic.alt = D.name; ic.onerror = () => { ic.style.visibility = 'hidden'; }; }
+  else $('discord').hidden = true;
+
+  // ---- links.json ----
+  const menu = $('menu');
+  (S.cards || []).forEach((c) => {
+    const li = el('li', c.hl ? 'hl' : null); const a = el('a'); ext(a, c.href);
+    a.appendChild(svg(c.icon)); a.appendChild(span('key', `"${c.title}"`)); if (c.note) a.appendChild(span('val', c.note)); a.appendChild(span('arrow', '→'));
+    li.appendChild(a); menu.appendChild(li);
+  });
+
+  // ---- telegram.log ----
+  const fmt = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const log = $('scores');
+  (P.posts || []).slice(0, 4).forEach((p, i) => {
+    const li = el('li'); const a = el('a'); ext(a, p.url);
+    const b = span('ball', '★'.repeat(Math.min(i + 1, 3))); b.style.fontSize = i ? '6px' : '8px'; a.appendChild(b);
+    const t = el('time', null, fmt(p.date)); t.dateTime = p.date || ''; a.appendChild(t);
+    a.appendChild(el('p', null, p.text || (p.photo ? '[photo]' : '')));
+    li.appendChild(a); log.appendChild(li);
+  });
+  if (P.demo) $('demoBadge').hidden = false;
+  const ch = S.telegramChannel || P.channel;
+  if (ch) { const m = $('tgMore'); m.href = `https://t.me/${ch}`; m.hidden = false; }
+  if (!(P.posts || []).length) log.appendChild(el('li', 'cm', '// no posts yet'));
+
+  // ---- dragon_ball/ ----
+  const reel = $('reel');
+  (S.gifs || []).filter(Boolean).forEach((g) => {
+    const f = el('figure', 'tile' + (g.px ? ' tile--px' : ''));
+    const box = el('div', 'tile__img'); const img = el('img');
+    img.src = g.giphy ? `https://media.giphy.com/media/${encodeURIComponent(g.giphy)}/giphy.gif` : safeUrl(g.src);
+    img.alt = g.name || 'gif'; box.appendChild(img); f.appendChild(box);
+    const cap = el('figcaption'); cap.appendChild(span('fn', g.name || ''));
+    f.appendChild(cap); reel.appendChild(f);
+  });
+
+  // пиксельный фильтр: рисуем гифку в маленький холст и растягиваем без сглаживания
+  function pixelate(img, box) {
+    const px = Math.max(2, S.pixelSize || 4);
+    const out = document.createElement('canvas'); const small = document.createElement('canvas');
+    const octx = out.getContext('2d'); const sctx = small.getContext('2d');
+    img.style.position = 'absolute'; img.style.inset = '0'; img.style.opacity = '0.01'; img.style.pointerEvents = 'none';
+    box.appendChild(out);
+    let last = 0;
+    const draw = (t) => {
+      requestAnimationFrame(draw);
+      if (t - last < 80 || !img.naturalWidth) return; last = t;
+      const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+      if (out.width !== W || out.height !== H) { out.width = W; out.height = H; }
+      const sw = Math.ceil(W / px), sh = Math.ceil(H / px);
+      if (small.width !== sw || small.height !== sh) { small.width = sw; small.height = sh; }
+      const r = Math.max(sw / img.naturalWidth, sh / img.naturalHeight);   // как object-fit: cover
+      const dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+      sctx.imageSmoothingEnabled = true; sctx.clearRect(0, 0, sw, sh);
+      sctx.drawImage(img, (sw - dw) / 2, (sh - dh) / 2, dw, dh);
+      octx.imageSmoothingEnabled = false; octx.drawImage(small, 0, 0, sw * px, sh * px);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  // ---- guestbook (Cusdis) ----
+  const C = S.comments || {};
+  if (C.cusdisAppId) {
+    $('gbOff').hidden = true;
+    const t = $('cusdis_thread');
+    t.dataset.host = 'https://cusdis.com';
+    t.dataset.appId = C.cusdisAppId;
+    t.dataset.pageId = C.pageId || 'guestbook';
+    t.dataset.pageUrl = location.origin + location.pathname;
+    t.dataset.pageTitle = 'guestbook';
+    t.dataset.theme = 'dark';
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://cusdis.com/js/cusdis.es.js';
+    document.body.appendChild(sc);
+  }
+
+  // ---- Веджита: клик = Super Saiyan, ещё клик = обычная форма ----
+  const VEG = { base: 'assets/gifs/vegeta-base.gif', up: 'assets/gifs/vegeta-up.gif', ssj: 'assets/gifs/vegeta-ssj-idle.png', down: 'assets/gifs/vegeta-down.gif' };
+  const UP_MS = 1250, DOWN_MS = 750;
+  Object.values(VEG).forEach((u) => { const i = new Image(); i.src = u; });   // заранее загрузить
+  document.querySelectorAll('.veg').forEach((btn) => {
+    const img = btn.querySelector('img'); let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return; busy = true;
+      const toSsj = !btn.classList.contains('is-ssj');
+      img.src = (toSsj ? VEG.up : VEG.down) + '?t=' + Date.now();   // ?t= чтобы гифка проигралась с начала
+      setTimeout(() => {
+        img.src = toSsj ? VEG.ssj : VEG.base;
+        btn.classList.toggle('is-ssj', toSsj);
+        btn.setAttribute('aria-label', toSsj ? 'Вернуть Веджиту в обычную форму' : 'Превратить Веджиту в Super Saiyan');
+        busy = false;
+      }, toSsj ? UP_MS : DOWN_MS);
+    });
+  });
+
+  // ---- искры по клику ----
+  const colors = ['#F5C451', '#FF6B7A', '#8EC5FF', '#3DDC97'];
+  document.addEventListener('click', (e) => {
+    if (reduce) return;
+    for (let i = 0; i < 8; i++) {
+      const s = span('pop');
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.background = colors[i % 4];
+      const ang = Math.random() * Math.PI * 2, d = 24 + Math.random() * 46;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * d) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * d) + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 700);
+    }
+  });
+})();

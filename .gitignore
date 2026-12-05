@@ -1,0 +1,11 @@
+# резервные копии — только на компьютере
+.backup-*/
+.DS_Store
+# исходники гифок, которые сейчас не показываются на сайте
+assets/gifs/bulma-hearts.webp
+assets/gifs/bulma-slaps-goku.webp
+assets/gifs/bulma-stops-vegeta.gif
+assets/gifs/bulma-wink.gif
+assets/gifs/vegeta-transform-tight.gif
+assets/gifs/vegeta-base-ssj.gif
+assets/gifs/vegeta-ssj.png

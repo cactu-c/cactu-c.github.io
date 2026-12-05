@@ -130,7 +130,7 @@
     $$('.grid > .file').forEach((f, i) => f.style.setProperty('--d', (i * 120) + 'ms'));
     blocks.forEach((b) => b.classList.add('rv'));
     // элементы, которые выскакивают по очереди внутри блока
-    const groups = ['.socials', '.links', '.log', '.proj', '.reel'];
+    const groups = ['.socials', '.links', '.log', '.proj', '.reel', '.pics'];
     groups.forEach((g) => $$(g).forEach((p) => Array.from(p.children).forEach((ch, i) => {
       ch.classList.add('pop-in'); ch.style.setProperty('--i', i);
       ch.addEventListener('animationend', (e) => { if (e.animationName === 'pop-in') ch.classList.remove('pop-in'); });
@@ -144,7 +144,7 @@
   // ---------- 5. 3D-наклон карточек ----------
   function tilt() {
     if (reduce || matchMedia('(hover: none)').matches) return;
-    $$('.pj, .tile, .discord').forEach((card) => {
+    $$('.pj, .tile, .discord, .pic').forEach((card) => {
       card.classList.add('tilt');
       const MAX = card.classList.contains('discord') ? 4 : 8;
       card.addEventListener('pointermove', (e) => {

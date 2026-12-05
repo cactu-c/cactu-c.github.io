@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kame house · cactu_c</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0F1A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Cpath fill='%23FF6B7A' d='M3 6h10v8H3z'/%3E%3Cpath fill='%233DDC97' d='M2 6l6-4 6 4z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kh{display:grid;grid-template-columns:1fr 1fr}
+    .kh .file:nth-child(2){border-right:0}
+    .kh ol,.kh ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+    .kh li::marker{color:var(--y)}
+    .who{list-style:none;padding:0!important}
+    .who li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;background:var(--ed2);border-radius:6px}
+    .who .st{font-size:11px}
+    .door{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .knock{padding:8px 14px;font:9px var(--px);color:var(--ed);background:var(--y);border:2px solid var(--ed);box-shadow:3px 3px 0 rgba(0,0,0,.4);cursor:pointer}
+    .knock:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+    .knock:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+    .scene{height:220px;cursor:default}
+    @media (max-width:640px){.kh{grid-template-columns:minmax(0,1fr)} .scene{height:130px}}
+  </style>
+</head>
+<body>
+  <div class="ide">
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="index.html">index.html</a>
+        <a class="tab is-on" href="kame-house.html">kame-house.html</a>
+      </nav>
+      <span class="titlebar__r">secret · zsh</span>
+    </div>
+
+    <header class="hello">
+      <h1 class="hello__cmd"><span class="g">&gt;</span> cd ~/kame-house<span class="cursor" aria-hidden="true"></span></h1>
+      <div class="hello__meta"><span class="cm">// you found the secret house on the island. shoes off, please.</span></div>
+    </header>
+
+    <div class="scene" aria-hidden="true"><img class="scene__bg" src="assets/gifs/kame-house-wide.gif" alt=""><img class="scene__goku" src="assets/gifs/goku-cloud.gif" alt=""></div>
+
+    <main class="kh">
+      <section class="file" aria-labelledby="r1">
+        <h2 class="file__tab" id="r1"><span class="y">!</span> house_rules.txt</h2>
+        <ol>
+          <li>take your shoes off. sand stays on the beach.</li>
+          <li>no energy blasts indoors. we only just fixed the roof.</li>
+          <li>the turtle is the real owner of this house. be polite.</li>
+          <li>the strawberries in the fridge belong to cactu_c. do not even think about it.</li>
+          <li>training is allowed on the beach only.</li>
+          <li>last one awake turns off the tv.</li>
+        </ol>
+      </section>
+      <section class="file" aria-labelledby="r2">
+        <h2 class="file__tab" id="r2"><span class="g">●</span> whos_home.log</h2>
+        <ul class="who">
+          <li><b>cactu_c</b><span class="st g">● online</span></li>
+          <li><b>the turtle</b><span class="st cm">zzz · sleeping on the porch</span></li>
+          <li><b>goku</b><span class="st y">✈ flying around somewhere</span></li>
+          <li><b>vegeta</b><span class="st m">✗ refuses to visit</span></li>
+        </ul>
+      </section>
+      <section class="file file--wide" style="grid-column:1 / -1" aria-labelledby="r3">
+        <h2 class="file__tab" id="r3"><span class="o">▸</span> front_door</h2>
+        <div class="door">
+          <button class="knock" id="knock" type="button">knock knock</button>
+          <span class="cm" id="answer" role="status">// nobody answered yet</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="status">
+      <span class="status__main">⎇ secret</span>
+      <a href="index.html" style="color:var(--g)">← back to index.html</a>
+      <span class="status__sp"></span>
+      <span class="mut">kame house art: @igorsandman</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // отметить секрет как найденный (тот же ключ, что в secrets.js)
+      try {
+        const k = 'cactuSecrets', f = JSON.parse(localStorage.getItem(k)) || {};
+        if (!f.kame) { f.kame = Date.now(); localStorage.setItem(k, JSON.stringify(f)); }
+      } catch (e) {}
+      const A = [
+        '// "who is it? we already have a turtle."',
+        '// the turtle opened the door. very slowly.',
+        '// "if you are selling something, we are training."',
+        '// cactu_c: "come in! mind the sand."',
+        '// a voice from the roof: "ten more push-ups first!"',
+        '// nobody home. goku took the cloud again.',
+      ];
+      let i = -1;
+      document.getElementById('knock').addEventListener('click', () => {
+        let n; do { n = Math.floor(Math.random() * A.length); } while (n === i); i = n;
+        document.getElementById('answer').textContent = A[n];
+      });
+    })();
+  </script>
+</body>
+</html>

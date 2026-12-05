@@ -45,8 +45,8 @@ window.SITE = {
   ],
 
   // Анонимные комментарии (гостевая книга) — база Supabase проекта cactu-guestbook.
-  // Ключ publishable — публичный, так и задумано. Новые комментарии видны только после
-  // того, как ты поставишь approved = true в таблице comments (Supabase → Table Editor).
+  // Ключ publishable — публичный, так и задумано. Комментарии видны сразу;
+  // скрыть один: approved = false в таблице comments (Supabase → Table Editor), или удалить строку.
   comments: {
     supabaseUrl: "https://muookiuzvfrxaovlqacq.supabase.co",
     supabaseKey: "sb_publishable_21WPaXUagMsySF0G5wOUHw_wS08PA9x",

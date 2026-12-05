@@ -163,8 +163,8 @@
         .then((r) => {
           if (!r.ok) throw r.status;
           localStorage.setItem('gbLast', Date.now());
-          gbForm.reset(); count.textContent = '0/500';
-          msg.textContent = '// thanks! your comment will appear after cactu_c approves it 💚';
+          gbForm.reset(); count.textContent = '0/500'; load();
+          msg.textContent = '// thanks! your comment is posted 💚';
         })
         .catch(() => { msg.textContent = '// oops, could not send. try again later'; })
         .finally(() => { btn.disabled = false; });

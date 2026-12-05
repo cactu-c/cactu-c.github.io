@@ -199,14 +199,14 @@
     new Image().src = KISS;                                              // заранее загрузить
     kiss.addEventListener('click', () => {
       if (busy) return; busy = true;
-      img.src = KISS + '?t=' + Date.now();                                // переход к поцелую и обратно (~2.8 c)
-      setTimeout(() => { img.src = IDLE; busy = false; }, 2780);
-      setTimeout(() => { kiss.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => kiss.classList.remove('is-on'), 1500); }, 450);
-      const k = img.clientHeight / 276;                                   // щека Бульмы в координатах гифки ≈ (52,100)
+      img.src = KISS + '?t=' + Date.now();                                // наклон, поцелуй и обратно (~2.4 c)
+      setTimeout(() => { img.src = IDLE; busy = false; }, 2380);
+      setTimeout(() => { kiss.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => kiss.classList.remove('is-on'), 1500); }, 520);
+      const k = img.clientHeight / 246;                                   // щека Бульмы в координатах гифки ≈ (48,62)
       for (let i = 0; i < 6; i++) {
         const h = document.createElement('span'); h.className = 'kiss__heart'; h.innerHTML = HEART;
-        h.style.left = (52 * k - 7 + (i % 3 - 1) * 6) + 'px'; h.style.top = (100 * k - 6) + 'px';
-        h.style.setProperty('--hx', ((i % 2 ? 1 : -1) * (4 + i * 3)) + 'px'); h.style.animationDelay = (450 + i * 90) + 'ms';
+        h.style.left = (48 * k - 7 + (i % 3 - 1) * 6) + 'px'; h.style.top = (62 * k - 6) + 'px';
+        h.style.setProperty('--hx', ((i % 2 ? 1 : -1) * (4 + i * 3)) + 'px'); h.style.animationDelay = (520 + i * 90) + 'ms';
         kiss.appendChild(h); setTimeout(() => h.remove(), 1950 + i * 90);
       }
     });

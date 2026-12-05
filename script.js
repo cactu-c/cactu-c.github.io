@@ -127,20 +127,49 @@
     requestAnimationFrame(draw);
   }
 
-  // ---- guestbook (Cusdis) ----
+  // ---- guestbook (Supabase) ----
   const C = S.comments || {};
-  if (C.cusdisAppId) {
-    $('gbOff').hidden = true;
-    const t = $('cusdis_thread');
-    t.dataset.host = 'https://cusdis.com';
-    t.dataset.appId = C.cusdisAppId;
-    t.dataset.pageId = C.pageId || 'guestbook';
-    t.dataset.pageUrl = location.origin + location.pathname;
-    t.dataset.pageTitle = 'guestbook';
-    t.dataset.theme = 'dark';
-    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://cusdis.com/js/cusdis.es.js';
-    document.body.appendChild(sc);
-  }
+  const gbList = $('gbList'), gbForm = $('gbForm');
+  if (gbList && C.supabaseUrl && C.supabaseKey) {
+    const API = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/comments';
+    const H = { apikey: C.supabaseKey, 'Content-Type': 'application/json' };
+    const fmt = (d) => new Date(d).toISOString().slice(0, 16).replace('T', ' ');
+    const load = () => fetch(API + '?select=id,name,body,created_at&order=created_at.desc&limit=50', { headers: H })
+      .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+      .then((rows) => {
+        gbList.textContent = '';
+        if (!rows.length) { const li = el('li', 'cm'); li.textContent = '// no comments yet. be the first! ✨'; gbList.appendChild(li); return; }
+        rows.forEach((c) => {
+          const li = el('li', 'gb__item');
+          const meta = el('div', 'gb__meta'); meta.textContent = '[' + fmt(c.created_at) + '] ';
+          const who = el('b', 'gb__who'); who.textContent = (c.name || 'anonymous'); meta.appendChild(who);
+          const body = el('p', 'gb__body'); body.textContent = c.body;
+          li.appendChild(meta); li.appendChild(body); gbList.appendChild(li);
+        });
+      })
+      .catch(() => { gbList.textContent = ''; const li = el('li', 'cm'); li.textContent = '// could not load comments right now'; gbList.appendChild(li); });
+    load();
+    const body = $('gbBody'), count = $('gbCount'), msg = $('gbMsg');
+    body.addEventListener('input', () => { count.textContent = body.value.length + '/500'; });
+    gbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gbForm.website.value) return;                       // ловушка для ботов
+      const text = body.value.trim(), name = gbForm.name.value.trim();
+      if (!text) return;
+      const last = +localStorage.getItem('gbLast') || 0;
+      if (Date.now() - last < 60000) { msg.textContent = '// slow down a bit, try again in a minute ⏳'; return; }
+      const btn = gbForm.querySelector('button'); btn.disabled = true; msg.textContent = '// sending…';
+      fetch(API, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ name: name || null, body: text }) })
+        .then((r) => {
+          if (!r.ok) throw r.status;
+          localStorage.setItem('gbLast', Date.now());
+          gbForm.reset(); count.textContent = '0/500';
+          msg.textContent = '// thanks! your comment will appear after cactu_c approves it 💚';
+        })
+        .catch(() => { msg.textContent = '// oops, could not send. try again later'; })
+        .finally(() => { btn.disabled = false; });
+    });
+  } else if (gbForm) { gbForm.hidden = true; }
 
   // ---- Веджита: клик = Super Saiyan, ещё клик = обычная форма ----
   const VEG = { base: 'assets/gifs/vegeta-base.gif', up: 'assets/gifs/vegeta-up.gif', ssj: 'assets/gifs/vegeta-ssj-idle.png', down: 'assets/gifs/vegeta-down.gif' };

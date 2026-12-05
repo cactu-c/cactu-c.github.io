@@ -92,10 +92,17 @@
     <!-- ===== гостевая книга ===== -->
     <section class="file file--wide" id="guestbook" aria-labelledby="f5">
       <h2 class="file__tab" id="f5"><span class="g">#</span> guestbook.log <span class="cm">· comments · anonymous</span></h2>
-      <div id="cusdis_thread"></div>
-      <div class="gb-off" id="gbOff">
-        <p>💬 Here you can leave an <b>anonymous comment</b>: no sign-up, just text.</p>
-        <p class="cm">// opening soon ✨</p>
+      <div class="gb">
+        <ol class="gb__list" id="gbList" aria-live="polite"><li class="cm">// loading comments…</li></ol>
+        <form class="gb__form" id="gbForm" autocomplete="off">
+          <label class="gb__label" for="gbName">name <span class="cm">(optional)</span></label>
+          <input class="gb__input" id="gbName" name="name" maxlength="40" placeholder="anonymous">
+          <label class="gb__label" for="gbBody">comment</label>
+          <textarea class="gb__input gb__text" id="gbBody" name="body" maxlength="500" rows="3" required placeholder="say hi to cactu_c ✨"></textarea>
+          <input class="gb__hp" name="website" tabindex="-1" aria-hidden="true">
+          <div class="gb__row"><span class="cm" id="gbCount">0/500</span><button class="cta gb__send" type="submit">send ↵</button></div>
+          <p class="gb__msg" id="gbMsg" role="status"></p>
+        </form>
       </div>
     </section>
 

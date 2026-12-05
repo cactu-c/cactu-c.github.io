@@ -44,11 +44,12 @@ window.SITE = {
     { title: "Twitch", note: "live", href: "https://www.twitch.tv/cactu_c", icon: "twitch" },
   ],
 
-  // Анонимные комментарии (гостевая книга) через Cusdis — бесплатно, с модерацией.
-  // Зарегистрируйся на cusdis.com → New website → скопируй App ID сюда.
+  // Анонимные комментарии (гостевая книга) — база Supabase проекта cactu-guestbook.
+  // Ключ publishable — публичный, так и задумано. Новые комментарии видны только после
+  // того, как ты поставишь approved = true в таблице comments (Supabase → Table Editor).
   comments: {
-    cusdisAppId: "", // например "a1b2c3d4-...."
-    pageId: "guestbook",
+    supabaseUrl: "https://muookiuzvfrxaovlqacq.supabase.co",
+    supabaseKey: "sb_publishable_21WPaXUagMsySF0G5wOUHw_wS08PA9x",
   },
 
   // my_interests/  — свой файл: { src, name, px:true если уже пиксельная }, с GIPHY: { giphy: "ID", name }

@@ -194,15 +194,20 @@
   const kiss = document.querySelector('.kiss');
   if (kiss) {
     const HEART = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#7A1E33" d="M1 0h2v1h1V0h2v1h1v3H6v1H5v1H2V5H1V4H0V1h1z"/><path fill="#FF6B7A" d="M1 1h2v1h1V1h2v2H5v1H4v1H3V4H2V3H1z"/><path fill="#FFD0D6" d="M1 1h1v1H1z"/></svg>';
-    let t;
+    let t, busy = false;
+    const img = kiss.querySelector('img'), IDLE = img.getAttribute('src'), KISS = 'assets/gifs/bulma-vegeta-kiss.gif';
+    new Image().src = KISS;                                              // заранее загрузить
     kiss.addEventListener('click', () => {
-      kiss.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => kiss.classList.remove('is-on'), 1600);
-      const img = kiss.querySelector('img'), k = img.clientHeight / 276;   // щека Бульмы в координатах гифки ≈ (52,100)
+      if (busy) return; busy = true;
+      img.src = KISS + '?t=' + Date.now();                                // переход к поцелую и обратно (~2.8 c)
+      setTimeout(() => { img.src = IDLE; busy = false; }, 2780);
+      setTimeout(() => { kiss.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => kiss.classList.remove('is-on'), 1500); }, 450);
+      const k = img.clientHeight / 276;                                   // щека Бульмы в координатах гифки ≈ (52,100)
       for (let i = 0; i < 6; i++) {
         const h = document.createElement('span'); h.className = 'kiss__heart'; h.innerHTML = HEART;
         h.style.left = (52 * k - 7 + (i % 3 - 1) * 6) + 'px'; h.style.top = (100 * k - 6) + 'px';
-        h.style.setProperty('--hx', ((i % 2 ? 1 : -1) * (4 + i * 3)) + 'px'); h.style.animationDelay = (i * 90) + 'ms';
-        kiss.appendChild(h); setTimeout(() => h.remove(), 1500 + i * 90);
+        h.style.setProperty('--hx', ((i % 2 ? 1 : -1) * (4 + i * 3)) + 'px'); h.style.animationDelay = (450 + i * 90) + 'ms';
+        kiss.appendChild(h); setTimeout(() => h.remove(), 1950 + i * 90);
       }
     });
   }

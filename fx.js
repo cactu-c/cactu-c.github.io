@@ -194,7 +194,7 @@
       "Kakarot!! ...hmph.",
       "Final Flash!!",
       "Big Bang Attack!",
-      "Galick Gun... FIRE!",
+      "Garlic Cannon... FIRE!",
       "Tch. Don't touch me, earthling.",
       "Leave a comment. That's an order.",
       "Bulma! Where's my dinner?",

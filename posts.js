@@ -2,8 +2,15 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-05T15:58:21.633202+00:00",
+  "updated": "2026-12-06T00:08:03.940478+00:00",
   "posts": [
+    {
+      "date": "2026-12-05T18:06:50+00:00",
+      "text": "Ой ребят, я тут сделала свой сайт с информацией обо мне, хихик \n\nhttps://cactu-c.github.io/\n\n Вот это я понимаю проводить время с пользой, не то что этот ваш роблокс и войсчаты там)",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1073",
+      "photo": ""
+    },
     {
       "date": "2026-12-04T19:56:42+00:00",
       "text": "Мои няшечки вкусняшечки",
@@ -148,13 +155,6 @@ window.POSTS = {
       "text": "26 лет назад в этот день вышла «Hybrid Theory» от Linkin Park. Именно на этой пластинке «In The End», которая разорвала весь мир.",
       "photos": [],
       "url": "https://t.me/MartinsMommy/1053",
-      "photo": ""
-    },
-    {
-      "date": "2026-10-19T13:38:39+00:00",
-      "text": "моя пикми террария",
-      "photos": [],
-      "url": "https://t.me/MartinsMommy/1051",
       "photo": ""
     }
   ]

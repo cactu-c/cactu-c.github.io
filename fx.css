@@ -99,4 +99,4 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;
 .vsay__txt{display:block;min-height:3.6em}
 .vsay__more{position:absolute;right:8px;bottom:4px;font-size:8px;color:#FF6B7A;animation:blink .6s steps(1) infinite}
 .vsay::after{content:'';position:absolute;right:-17px;bottom:16px;width:12px;height:14px;background:#0B0F1A;clip-path:polygon(0 0,100% 50%,0 100%)}
-@media (max-width:640px){.point-hit{left:62%;width:96px;height:100px}.vsay{right:calc(38% + 44px);bottom:calc(100% + 40px)}}
+@media (max-width:640px){.point-hit{left:62%;width:96px;height:100px}.vsay{left:0;right:0;width:auto;max-width:300px;margin:0 auto;bottom:calc(100% + 112px);transform-origin:62% 100%}.vsay::after{right:auto;left:calc(62% - 7px);bottom:-17px;width:14px;height:12px;clip-path:polygon(0 0,100% 0,50% 100%)}}

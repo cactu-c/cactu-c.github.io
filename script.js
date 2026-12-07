@@ -49,7 +49,7 @@
   const str = (t) => span('s', `"${t}"`);
   line(span('k', 'const'), ' player = ', span('p', '{'));
   line('  ', span('key', 'name'), span('p', ': '), str(nick), span('p', ','));
-  line('  ', span('key', 'status'), span('p', ': '), str(S.status || ''), span('p', ','));
+  if (S.status) line('  ', span('key', 'status'), span('p', ': '), str(S.status), span('p', ','));
   const cl = span(); cl.append(span('p', '['));
   (S.classes || []).forEach((c, i) => { if (i) cl.append(span('p', ', ')); cl.append(str(c)); });
   cl.append(span('p', ']'));

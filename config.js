@@ -4,7 +4,7 @@
 window.SITE = {
   nick: "cactu_c",
   tagline: "// strawberries · games · cosy chaos",
-  status: "almost married",
+  status: "",   // пусто = строка status не показывается
   // строка под ником на первом экране
   role: ["infosec student @ NTNU", "roblox dev", "gamer"],
   now: "",   // напр. "building AFTER DARK RP" — пусто = не показывать

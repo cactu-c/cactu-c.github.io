@@ -2,8 +2,26 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-08T10:57:16.748527+00:00",
+  "updated": "2026-12-08T23:35:27.121056+00:00",
   "posts": [
+    {
+      "date": "2026-12-08T20:05:15+00:00",
+      "text": "Крейзи результаты",
+      "photos": [
+        "assets/tg/1079-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1079",
+      "photo": "assets/tg/1079-1.jpg"
+    },
+    {
+      "date": "2026-12-08T17:13:09+00:00",
+      "text": "Никто про Ваню не забыл? Я вот забыла, лил",
+      "photos": [
+        "assets/tg/1078-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1078",
+      "photo": "assets/tg/1078-1.jpg"
+    },
     {
       "date": "2026-12-07T20:20:18+00:00",
       "text": "Все сайаны в Драган Болле буквально (даже своя принцесса есть):",
@@ -124,31 +142,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1061",
       "photo": "assets/tg/1061-1.jpg"
-    },
-    {
-      "date": "2026-11-01T23:42:09+00:00",
-      "text": "Песня к посту немного запоздала, прошу понять и простить",
-      "photos": [],
-      "url": "https://t.me/MartinsMommy/1060",
-      "photo": ""
-    },
-    {
-      "date": "2026-11-01T20:53:41+00:00",
-      "text": "Возвращение в прайм так сказать\n\nТворческий порыв, это прям ”trust the process”, надо закончить чтобы понять что ты сделал",
-      "photos": [
-        "assets/tg/1059-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1059",
-      "photo": "assets/tg/1059-1.jpg"
-    },
-    {
-      "date": "2026-11-01T11:49:00+00:00",
-      "text": "",
-      "photos": [
-        "assets/tg/1058-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1058",
-      "photo": "assets/tg/1058-1.jpg"
     }
   ]
 };

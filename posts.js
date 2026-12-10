@@ -2,8 +2,15 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-09T11:27:03.604868+00:00",
+  "updated": "2026-12-10T03:05:05.002536+00:00",
   "posts": [
+    {
+      "date": "2026-12-10T01:55:23+00:00",
+      "text": "Мой вердик, все любители магической битвы говноеды без вкуса и с тремя извилинами😊",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1081",
+      "photo": ""
+    },
     {
       "date": "2026-12-08T20:05:15+00:00",
       "text": "Крейзи результаты",
@@ -133,15 +140,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1062",
       "photo": "assets/tg/1062-1.jpg"
-    },
-    {
-      "date": "2026-11-03T13:36:18+00:00",
-      "text": "",
-      "photos": [
-        "assets/tg/1061-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1061",
-      "photo": "assets/tg/1061-1.jpg"
     }
   ]
 };

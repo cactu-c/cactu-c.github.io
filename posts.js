@@ -2,8 +2,17 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-19T19:07:29.469024+00:00",
+  "updated": "2026-12-19T23:52:58.618567+00:00",
   "posts": [
+    {
+      "date": "2026-12-19T23:47:51+00:00",
+      "text": "",
+      "photos": [
+        "assets/tg/1088-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1088",
+      "photo": "assets/tg/1088-1.jpg"
+    },
     {
       "date": "2026-12-18T00:07:00+00:00",
       "text": "у меня новый москот для дс сервера",
@@ -137,13 +146,6 @@ window.POSTS = {
       "text": "Мартин ради меня роблокс скачал, а сам ненавидел его, мимимииии",
       "photos": [],
       "url": "https://t.me/MartinsMommy/1068",
-      "photo": ""
-    },
-    {
-      "date": "2026-11-24T13:32:14+00:00",
-      "text": "Моё творение",
-      "photos": [],
-      "url": "https://t.me/MartinsMommy/1067",
       "photo": ""
     }
   ]

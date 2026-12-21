@@ -2,8 +2,15 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-21T10:38:54.569501+00:00",
+  "updated": "2026-12-21T21:04:46.431639+00:00",
   "posts": [
+    {
+      "date": "2026-12-21T14:32:27+00:00",
+      "text": "Мартин так же могает всех как Радитц",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1089",
+      "photo": ""
+    },
     {
       "date": "2026-12-19T23:47:51+00:00",
       "text": "",
@@ -140,13 +147,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1069",
       "photo": "assets/tg/1069-1.jpg"
-    },
-    {
-      "date": "2026-12-02T19:37:09+00:00",
-      "text": "Мартин ради меня роблокс скачал, а сам ненавидел его, мимимииии",
-      "photos": [],
-      "url": "https://t.me/MartinsMommy/1068",
-      "photo": ""
     }
   ]
 };

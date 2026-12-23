@@ -2,8 +2,26 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-23T10:04:50.876686+00:00",
+  "updated": "2026-12-23T19:00:28.350045+00:00",
   "posts": [
+    {
+      "date": "2026-12-23T17:21:45+00:00",
+      "text": "Спи спокойно легенда 🫡",
+      "photos": [
+        "assets/tg/1091-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1091",
+      "photo": "assets/tg/1091-1.jpg"
+    },
+    {
+      "date": "2026-12-23T14:59:59+00:00",
+      "text": "Пополнение коллекции",
+      "photos": [
+        "assets/tg/1090-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1090",
+      "photo": "assets/tg/1090-1.jpg"
+    },
     {
       "date": "2026-12-21T14:32:27+00:00",
       "text": "Мартин так же могает всех как Радитц",
@@ -129,24 +147,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1071",
       "photo": "assets/tg/1071-1.jpg"
-    },
-    {
-      "date": "2026-12-04T00:59:42+00:00",
-      "text": "Вы меня удивляете с каждым заходом в Плейс больше и больше",
-      "photos": [
-        "assets/tg/1070-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1070",
-      "photo": "assets/tg/1070-1.jpg"
-    },
-    {
-      "date": "2026-12-03T12:14:39+00:00",
-      "text": "Да я популярити, знаете, мне даже нравится вызывать такое количество интереса у людей\n\n\nУ меня целых 2.1к посещений в моем роблокс плейсе, я так рада этому 🥺",
-      "photos": [
-        "assets/tg/1069-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1069",
-      "photo": "assets/tg/1069-1.jpg"
     }
   ]
 };

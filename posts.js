@@ -2,8 +2,17 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-23T19:00:28.350045+00:00",
+  "updated": "2026-12-24T01:29:42.227595+00:00",
   "posts": [
+    {
+      "date": "2026-12-23T20:47:20+00:00",
+      "text": "Ребят, стоит ли покупка своего или нет?? Я так хочу её… она стоит 100 евро",
+      "photos": [
+        "assets/tg/1092-1.jpg"
+      ],
+      "url": "https://t.me/MartinsMommy/1092",
+      "photo": "assets/tg/1092-1.jpg"
+    },
     {
       "date": "2026-12-23T17:21:45+00:00",
       "text": "Спи спокойно легенда 🫡",
@@ -129,24 +138,6 @@ window.POSTS = {
       "photos": [],
       "url": "https://t.me/MartinsMommy/1073",
       "photo": ""
-    },
-    {
-      "date": "2026-12-04T19:56:42+00:00",
-      "text": "Мои няшечки вкусняшечки",
-      "photos": [
-        "assets/tg/1072-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1072",
-      "photo": "assets/tg/1072-1.jpg"
-    },
-    {
-      "date": "2026-12-04T01:06:39+00:00",
-      "text": "Кто готов меня проспонсировать? Если подарок на день рождения то такой",
-      "photos": [
-        "assets/tg/1071-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1071",
-      "photo": "assets/tg/1071-1.jpg"
     }
   ]
 };

@@ -48,6 +48,10 @@ def download(url: str, name: str) -> str:
     return f"assets/tg/{name}"
 
 
+# число подписчиков канала, как его пишет сам Telegram ("6", "1.2K")
+subs = re.search(r'counter_value">([^<]+)</span>\s*<span class="counter_type">subscribers?<', page)
+subscribers = subs.group(1).strip() if subs else ""
+
 posts = []
 for block in re.split(r'(?=<div class="tgme_widget_message_wrap)', page)[1:]:
     post_id = re.search(r'data-post="([^"]+)"', block)
@@ -90,7 +94,7 @@ if TG.exists():
         if f.is_file() and f.name not in keep:
             f.unlink()
 
-data = {"demo": False, "channel": channel, "updated": datetime.now(timezone.utc).isoformat(), "posts": posts}
+data = {"demo": False, "channel": channel, "subscribers": subscribers, "updated": datetime.now(timezone.utc).isoformat(), "posts": posts}
 out = "// Обновляется автоматически. Не редактируй руками.\nwindow.POSTS = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
 (ROOT / "posts.js").write_text(out, encoding="utf-8")
 print(f"сохранено постов: {len(posts)}, фото: {len(keep)}")

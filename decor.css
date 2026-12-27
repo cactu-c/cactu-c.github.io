@@ -1,0 +1,141 @@
+/* decor.css: пиксельные детали. Убери подключение, и останется простая версия */
+.namek,.vine,.file::after{image-rendering:pixelated;pointer-events:none}
+body{background-image:url(assets/decor/pattern.png?p4);background-size:360px 288px;image-rendering:pixelated}
+.ide{box-shadow:0 0 0 4px #1f3529}
+/* первый экран: Намек и лоза */
+.hello{min-height:372px;overflow:clip;border-bottom:0}
+.namek{position:absolute;inset:auto 0 0;height:384px;background:url(assets/decor/namek.png?p4) 50% 100%/1920px 384px repeat-x}
+.vine{position:absolute;left:0;right:0;top:-6px;height:72px;background:url(assets/decor/vine.png?p4) 50% 0/450px 72px repeat-x}
+.hello__row,.hello__role,.hello__meta{position:relative;z-index:1}
+.hello__cmd,.hello__role{text-shadow:0 2px 0 #1f3529}
+.hello__on{text-shadow:none;background:var(--ed2)}
+/* иконки у заголовков */
+.file__tab::before{content:'';width:30px;height:30px;flex:none;background:var(--i) center/contain no-repeat;image-rendering:pixelated}
+.file__tab{font-size:19px;gap:12px}
+#status{--i:url(assets/decor/i-now.png?p4)}#playlist{--i:url(assets/decor/i-music.png?p4)}[aria-labelledby=f1]{--i:url(assets/decor/i-me.png?p4)}#links{--i:url(assets/decor/i-links.png?p4)}#posts{--i:url(assets/decor/i-tg.png?p4)}#projects{--i:url(assets/decor/i-proj.png?p4)}#db{--i:url(assets/decor/i-star.png?1)}#guestbook{--i:url(assets/decor/i-gb.png?p4)}
+/* трава на линиях */
+.file{position:relative}
+.trio .file::after,#db::after,#guestbook::after{content:'';position:absolute;left:0;right:0;bottom:0;height:21px;background:url(assets/decor/grass.png?p4) 0 100%/480px 21px repeat-x}
+.trio .file:nth-child(2)::after{background-position:-170px 100%}.trio .file:nth-child(3)::after{background-position:-310px 100%}
+.trio .file{padding-bottom:52px}#links{padding-bottom:150px}#db,#guestbook{padding-bottom:50px}
+/* кактусы */
+.trio .file:first-child{padding-bottom:104px;background:url(assets/decor/cactus.png?p4) calc(100% - 26px) 100%/56px 72px no-repeat}
+#posts{background:url(assets/decor/cactus.png?p4) calc(100% - 40px) 100%/42px 54px no-repeat}
+/* пиксельные рамки */
+.px,.pj:only-child,.gb__form{border-radius:0;margin:4px;box-shadow:0 -4px 0 #64886c,0 4px 0 #64886c,-4px 0 0 #64886c,4px 0 0 #64886c,inset -4px -4px 0 #355141,inset 4px 4px 0 transparent}
+.music__cover{border-radius:0;outline:4px solid var(--m)}
+.avatar{border:0;border-radius:0;margin:4px;box-shadow:0 -4px 0 var(--g),0 4px 0 var(--g),-4px 0 0 var(--g),4px 0 0 var(--g)}.avatar:hover{box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m)}
+.discord{border:0;border-radius:0;margin:4px 4px 14px;box-shadow:0 -4px 0 #64886c,0 4px 0 #64886c,-4px 0 0 #64886c,4px 0 0 #64886c}
+.cta,.btn2,.pj__go,.dcard__btn,.gb__send{border:0;border-radius:0;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k),inset -4px -4px 0 rgba(0,0,0,.16);--k:#1f3529}
+.pj:only-child .pj__go,.cta{padding:12px 22px}.btn2{--k:#8ab694}
+/* проект: город */
+.pj:only-child{min-height:236px;background:url(assets/decor/city.png?p4) right 0 bottom 0/600px 232px no-repeat,var(--ed2)}
+.pj:only-child .pj__go{align-self:end}.pj:only-child .pj__name{font-size:24px;color:var(--y)}.pj:only-child .pj__desc{max-width:44ch}
+/* гифки и комментарии */
+.tile{border-radius:0;margin:4px;box-shadow:0 -4px 0 #7ba585,0 4px 0 #7ba585,-4px 0 0 #7ba585,4px 0 0 #7ba585}.tile:hover{box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m)}
+.gb__item{border-radius:0;padding-left:64px;background:url(assets/decor/cactus.png?p4) 14px 14px/35px 45px no-repeat,var(--ed2);min-height:74px}
+.gb__item:nth-child(3n+2){background-image:url(assets/decor/i-berry.png?1);background-size:32px}.gb__item:nth-child(3n){background-image:url(assets/decor/i-now.png?p4);background-size:32px}
+.gb__input{border-radius:0;border-width:2px}
+@media(max-width:1000px){.pj:only-child{background-size:420px 162px,auto}}
+@media(max-width:640px){.namek{height:288px;background-size:1440px 288px}.vine{background-size:300px 48px;height:48px}.hello{padding-top:52px}.pj:only-child{padding-bottom:180px}.pj:only-child .pj__go{align-self:start}.reel{gap:10px}}
+.trio .file:first-child::after{right:92px}
+
+/* Брэт */
+.pj,#music,#gbForm{position:relative}#gbForm{z-index:1}
+@media(min-width:900px){#gbForm{position:sticky}}
+.bret{position:absolute;bottom:0;width:104px;height:104px;margin:0;padding:0!important;border:0;background:none!important;box-shadow:none!important;cursor:pointer;z-index:3;transform:translateX(-50%)}
+.bret[data-edge=top]{bottom:calc(100% + 4px);height:66px}
+.bret__clip{position:absolute;inset:0;overflow:hidden}
+.bret img{position:absolute;left:0;top:0;width:104px;height:104px;image-rendering:pixelated;transform:translateY(105%);transition:transform .45s steps(9)}
+.bret.is-up img{transform:none}
+.bret:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.bret__say{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.4);width:max-content;max-width:190px;padding:8px 12px;font:600 14px/1.35 var(--mono);color:#1f3529;background:#fbfdf8;opacity:0;transition:transform .15s steps(3),opacity .1s;pointer-events:none}
+.bret__say.is-on{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){.bret,.bret img{width:84px}.bret{height:84px}.bret img{height:84px}.bret[data-edge=top]{height:54px}}
+
+/* интересы: одна лента */
+.reel{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:4px 0 16px;scroll-snap-type:x proximity;cursor:grab;scrollbar-width:thin;scrollbar-color:#8ab694 var(--ed2)}
+.reel.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.reel:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+.tile{flex:0 0 250px;width:250px;scroll-snap-align:start;scroll-margin-left:4px}.tile img{pointer-events:none}
+.reelnav{position:absolute;right:34px;top:24px;display:flex;gap:16px}
+.reelnav button{width:36px;height:36px;padding:9px 11px;border:0;cursor:pointer;color:#1f3529;background:var(--g);box-shadow:0 -4px 0 #1f3529,0 4px 0 #1f3529,-4px 0 0 #1f3529,4px 0 0 #1f3529,inset -4px -4px 0 rgba(0,0,0,.16)}
+.reelnav button:hover{background:#d6f2de}.reelnav button:active{transform:translateY(2px)}.reelnav button:focus-visible{outline:2px solid var(--y);outline-offset:6px}
+.reelnav svg{display:block;width:100%;height:100%}
+@media(max-width:640px){.tile{flex-basis:210px;width:210px}.reelnav{right:22px;top:18px}}
+
+/* стрелки по краям ленты */
+#db .reelnav{position:absolute;left:0;right:0;top:auto;bottom:auto;margin-top:-166px;height:0;display:block;z-index:2;pointer-events:none}
+#db .reelnav button{position:absolute;top:0;width:40px;height:48px;padding:13px 12px;pointer-events:auto}
+#db .reelnav button:first-child{left:14px}#db .reelnav button:last-child{right:14px}
+@media(max-width:640px){#db .reelnav{margin-top:-142px}#db .reelnav button{width:34px;height:42px;padding:11px 10px}#db .reelnav button:first-child{left:8px}#db .reelnav button:last-child{right:8px}}
+
+/* палитра: главные кнопки кремовые */
+.cta,.pj__go,.gb__send{background:#f2e2b6!important;color:#1f3529!important}
+.cta:hover,.pj__go:hover,.gb__send:hover{background:#fbf0d0!important}
+.cta__ic{color:#1f3529}
+
+/* комментарии: своё окошко, как у остальных блоков */
+.gb__list{grid-auto-rows:max-content;margin:4px;padding:4px 18px;gap:0;align-content:start;background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line);scrollbar-width:thin;scrollbar-color:var(--line) var(--ed2)}
+.gb__list>.cm{padding:14px 0}
+.gb__item{background-color:transparent;background-position:2px 16px;padding:14px 0 14px 54px;min-height:78px}
+.gb__item+.gb__item{border-top:2px dotted var(--line)}
+.gb__form{align-content:start}
+@media(min-width:1001px){.gb{align-items:stretch}}
+@media(max-width:640px){.gb__list{padding:4px 14px}}
+
+.scene{background:#7ba796}
+/* описание проекта не заезжает на город */
+.pj:only-child .pj__desc{max-width:400px}
+@media(max-width:1000px){.pj:only-child{padding-bottom:180px}.pj:only-child .pj__desc{max-width:none}.pj:only-child .pj__go{align-self:start}}
+/* Брэт под формой */
+.gbbret{display:none}
+@media(min-width:1001px){#gbForm{padding-bottom:104px}.gbbret{display:flex;align-items:center;gap:14px;position:absolute;left:18px;bottom:0}
+.gbbret img{width:96px;height:96px;display:block;image-rendering:pixelated}
+.gbbret span{position:relative;background:#fbfdf8;color:#1f3529;font:600 14px/1.35 var(--mono);padding:8px 12px}
+.gbbret span::before{content:'';position:absolute;left:-8px;top:50%;margin-top:-4px;width:8px;height:8px;background:#fbfdf8}}
+
+/* небо вырастает из цвета страницы, без линии и травы над ним */
+#guestbook::after{display:none}
+#guestbook{border-bottom:0;padding-bottom:16px}
+.beach,.scene{border:0}
+.scene{height:290px;background:linear-gradient(var(--ed) 0,var(--ed) 6%,#527664 26%,#668f7e 46%,#7ba796 68%)}
+.scene__goku{top:84px}
+@keyframes goku-bob{0%,100%{top:84px}50%{top:94px}}
+@media(max-width:640px){.scene{height:200px}.scene__goku{animation-name:goku-fly,goku-bob-s}}
+@keyframes goku-bob-s{0%,100%{top:52px}50%{top:60px}}
+
+/* ссылки: такие же окошки, как у сервера */
+.nb{white-space:nowrap}
+.links{gap:18px;margin:18px 4px 0}
+.discord{margin-bottom:0;gap:12px;padding:10px 12px}.discord .arrow{margin-left:auto}
+.links .lwin{min-height:0;gap:12px;padding:10px 12px;border-radius:0;background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
+.links .lwin:hover,.links .lwin:focus-visible{background:var(--ed3)}
+.lwin__ic{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--ed3)}.links .lwin__ic svg{width:22px;height:22px;color:var(--g)}
+.discord img{border-radius:0}
+.lwin__t{flex:1;min-width:0}.lwin__t b{display:block;font:600 14px var(--sans)}.lwin__t small{display:block;color:var(--muted);font-size:13px}
+/* соцсети: пиксельные кнопки */
+.socials{gap:16px 14px;margin:4px}
+.socials a,.socials a:hover,.socials a:focus-visible{border:0;border-radius:0;background:var(--ed2);box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k),inset -4px -4px 0 rgba(0,0,0,.14);--k:var(--line)}
+.socials a:hover,.socials a:focus-visible{--k:var(--g);background:var(--ed3)}
+.socials a:active{transform:translateY(2px)}
+/* вместо драгонболлов: точки и квадратный ползунок */
+.music__seek input::-webkit-slider-thumb{border-radius:0;background:var(--y);box-shadow:0 0 0 3px #1f3529}
+.music__seek input::-moz-range-thumb{border-radius:0;background:var(--y);box-shadow:0 0 0 3px #1f3529}
+/* низ страницы: сначала кнопки, потом подписи */
+.status{gap:16px 20px;padding:22px 16px 18px}
+.status__br{flex-basis:100%;height:0}
+.status .sbtn,.status .blink{font:600 13px/1.4 var(--mono);color:var(--text);border:0;border-radius:0;padding:6px 12px;cursor:pointer;background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
+.status .sbtn:hover{background:var(--ed3)}
+/* комментарии на телефоне: два последних и кнопка */
+.gb__all{display:none}
+@media(max-width:899px){
+.gb__list{max-height:none}.gb__list:not(.is-all) .gb__item:nth-child(n+3){display:none}
+.gb__all:not([hidden]){display:block;margin:4px;padding:11px;border:0;cursor:pointer;font:600 14px var(--mono);color:var(--g);background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
+.gb__all:hover{background:var(--ed3)}}
+
+/* посты телеграма: каждое сообщение в рамке, с конвертиком */
+.log{gap:18px;margin:4px}
+.log a,.log a.has-th{padding:10px 12px;border-radius:0;background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
+.log a:hover,.log a:focus-visible{background:var(--ed3)}
+.tgdot{grid-row:span 2;width:22px;height:16px;margin-top:4px;background:url(assets/decor/i-mail.png) 0 0/22px 16px no-repeat;image-rendering:pixelated}

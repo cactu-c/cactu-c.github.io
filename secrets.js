@@ -43,7 +43,7 @@
 
   // ---- счётчик ★ в статус-баре ----
   const counter = $('secretsBtn');
-  function updateCounter() { if (counter) counter.textContent = `★ ${count()}/${total}`; }
+  function updateCounter() { if (counter) counter.textContent = `★ secrets ${count()}/${total}`; }
   updateCounter();
 
   // ---- набранные слова и Konami-код ----
@@ -66,7 +66,7 @@
     start: 'hmph. you found me. now i am watching you.',
     projects: 'projects? not bad... for a cactus.',
     guestbook: 'write something worthy of a prince.',
-    db: 'dragon ball in the interests. correct choice.',
+    db: 'bulma in the interests. correct choice.',
     posts: 'reading her telegram? nosy earthling.',
     links: 'so many links. pick one already!',
     typing: 'type faster, earthling!',
@@ -86,7 +86,7 @@
     const now = Date.now(); if (now - lastSay < 4500 && !force) return;
     said[key] = true; lastSay = now;
     let b = $('vegSay');
-    if (!b) { b = document.createElement('div'); b.id = 'vegSay'; b.className = 'vegsay'; b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+    if (!b) { b = document.createElement('div'); b.id = 'vegSay'; b.className = 'vegsay'; b.setAttribute('aria-live', 'polite'); (corner || document.body).appendChild(b); }
     b.textContent = LINES[key]; b.classList.add('is-on');
     clearTimeout(bubbleT); bubbleT = setTimeout(() => b.classList.remove('is-on'), 4000);
   }
@@ -119,7 +119,7 @@
   }
   function showKameTab() {
     const tabs = document.querySelector('.tabs'); if (!tabs || tabs.querySelector('.tab--kame')) return;
-    const a = document.createElement('a'); a.className = 'tab tab--kame'; a.href = 'kame-house.html'; a.textContent = 'kame-house.html';
+    const a = document.createElement('a'); a.className = 'tab tab--kame'; a.href = 'kame-house.html'; a.textContent = 'kame house';
     tabs.appendChild(a);
   }
   if (found.kame) showKameTab();
@@ -149,7 +149,7 @@
   const themeBtn = $('themeBtn');
   const setTheme = (ssj) => {
     document.body.classList.toggle('ssj', ssj);
-    if (themeBtn) { themeBtn.textContent = ssj ? 'theme: ssj' : 'theme: base'; themeBtn.setAttribute('aria-pressed', ssj); }
+    if (themeBtn) { themeBtn.textContent = ssj ? 'back to calm' : 'go super saiyan'; themeBtn.setAttribute('aria-pressed', ssj); }
   };
   setTheme(localStorage.getItem('cactuTheme') === 'ssj');
   if (themeBtn) themeBtn.addEventListener('click', () => {
@@ -167,7 +167,7 @@
   const SCOUT = [
     'scanning… ERROR: too cute to measure',
     'power level: 3. it is… a cactus.',
-    'scouter.exe has stopped responding',
+    'scouter has stopped responding',
     'IT IS OVER 9000!! *crack*',
     'scanning… strawberries detected 🍓',
     'target is dodging. retrying…',
@@ -206,7 +206,7 @@
   const EXTRA = [
     ['returning fighter', 'visit the site 3 times', () => visits >= 3],
     ['love is power', 'click the couple 10 times', () => kisses >= 10],
-    ['words of a warrior', 'leave a comment in the guestbook', () => !!localStorage.getItem('gbLast')],
+    ['words of a warrior', 'leave a comment', () => !!localStorage.getItem('gbLast')],
     ['night owl', 'visit between 00:00 and 05:00', () => !!found.nightOwl],
   ];
   let panel = null;
@@ -229,7 +229,7 @@
     };
     const h1 = document.createElement('p'); h1.className = 'cm'; h1.textContent = `// secrets ${count()}/${total}`; box.appendChild(h1);
     const ul = document.createElement('ul'); ul.className = 'top__list';
-    const HINTS = { vegeta: 'the prince in the corner wants attention', kame: 'someone lives in the house by the sea', gravity: 'insert coin. again. and again…', ssj: 'change your look in the status bar', scouter: 'scan the hi-score', tournament: 'you are here!' };
+    const HINTS = { vegeta: 'the prince in the corner wants attention', kame: 'someone lives in the house by the sea', gravity: 'insert coin. again. and again…', ssj: 'change your look in the status bar', scouter: 'scan the power in the footer', tournament: 'you are here!' };
     Object.keys(SECRETS).forEach((k) => ul.appendChild(row(found[k], SECRETS[k], found[k] ? '✓ found' : HINTS[k])));
     box.appendChild(ul);
     const h2 = document.createElement('p'); h2.className = 'cm'; h2.textContent = '// achievements'; box.appendChild(h2);

@@ -9,7 +9,7 @@ window.SITE = {
   role: ["infosec student @ NTNU", "roblox dev", "gamer"],
   now: "",   // напр. "building AFTER DARK RP" — пусто = не показывать
   classes: ["gamer", "infosec", "roblox dev"],
-  about: "// strawberries, games & cosy chaos. invite me to co-op or leave an anonymous comment ↓",
+  about: "strawberries, games & cosy chaos. invite me to co-op or leave an anonymous comment ↓",
 
   // Фото-аватар: положи файл в assets/photos/ и впиши имя. Пусто = рисованный кактус.
   avatar: "assets/photos/me.jpg",
@@ -36,7 +36,7 @@ window.SITE = {
   //   { url: "assets/music/song.mp3", title: "...", artist: "...", cover: "assets/music/cover.jpg" }   свой файл
   music: {
     autoplay: true,   // включать после «PRESS START»
-    volume: 35,       // громкость на старте, 0-100
+    volume: 12,       // громкость на старте, 0-100
     tracks: [
       { url: "https://www.youtube.com/watch?v=wCCu3FVIFz0", title: "The Art Of Driving", artist: "Black Box Recorder" },
     ],
@@ -44,8 +44,8 @@ window.SITE = {
 
   // Соцсети (иконки). Пустая ссылка = иконка не показывается.
   socials: {
-    discord: "https://discord.gg/5zg8QHwAd6",
-    telegram: "https://t.me/MartinsMommy",
+    discord: "",   // есть в links
+    telegram: "",  // есть в links
     instagram: "https://www.instagram.com/cactu_cz/",
     tiktok: "https://www.tiktok.com/@cactu_c",
     twitch: "https://www.twitch.tv/cactu_c",
@@ -66,9 +66,8 @@ window.SITE = {
 
   // links.json
   cards: [
-    { title: "AFTER DARK RP server", note: "play on roblox", href: "https://www.roblox.com/games/127291730553878", icon: "roblox" },
-    { title: "Add me on Steam", note: "co-op?", href: "https://s.team/p/jcbj-jggc/WCWTTJVV", icon: "steam" },
-    { title: "Twitch", note: "live", href: "https://www.twitch.tv/cactu_c", icon: "twitch" },
+    { title: "My Telegram", note: "channel", live: "telegram", href: "https://t.me/MartinsMommy", icon: "telegram" },
+    { title: "AFTER DARK RP", note: "play on roblox", href: "https://www.roblox.com/games/127291730553878", icon: "roblox" },
   ],
 
   // projects/  — status: "live" | "wip" | "done" | "school". href пусто = без кнопки.
@@ -92,8 +91,25 @@ window.SITE = {
   // my_interests/  — свой файл: { src, name, px:true если уже пиксельная }, с GIPHY: { giphy: "ID", name }
   gifs: [
     { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "bulma vs vegeta", px: true },
+    { src: "assets/gifs/city-hunter-px.gif?v=2", name: "city hunter", px: true },
     { src: "assets/gifs/devil-may-cry-px.gif", name: "devil may cry", px: true },
     { src: "assets/gifs/graveyard-fight-px.gif", name: "chainsaw man", px: true },
     { src: "assets/gifs/night-scene-px.gif", name: "fallout", px: true },
+    { src: "assets/gifs/team-fortress-2-px.gif", name: "team fortress 2", px: true },
+    { src: "assets/gifs/hellsing-px.gif", name: "hellsing", px: true },
+    { src: "assets/gifs/metal-gear-px.gif", name: "metal gear", px: true },
+    { src: "assets/gifs/resident-evil-px.gif", name: "resident evil", px: true },
+    { src: "assets/gifs/veil-px.gif", name: "veil", px: true },
+    { src: "assets/gifs/wolf-among-us-px.gif", name: "the wolf among us", px: true },
+    { src: "assets/gifs/dandadan-px.gif", name: "dandadan", px: true },
+    { src: "assets/gifs/evangelion-px.gif", name: "evangelion", px: true },
+    { src: "assets/gifs/cowboy-bebop-px.gif", name: "cowboy bebop", px: true },
+    { src: "assets/gifs/re-zero-px.gif", name: "re:zero", px: true },
+    { src: "assets/gifs/maomao-px.gif", name: "apothecary diaries", px: true },
+    { src: "assets/gifs/atomic-heart-px.gif", name: "atomic heart", px: true },
+    { src: "assets/gifs/genshin-impact-px.gif", name: "genshin impact", px: true },
+    { src: "assets/gifs/stardew-valley-px.gif", name: "stardew valley", px: true },
+    { src: "assets/gifs/warhammer-px.gif", name: "warhammer 40k", px: true },
+    { src: "assets/gifs/mouthwashing-px.gif?v=2", name: "mouthwashing", px: true },
   ],
 };

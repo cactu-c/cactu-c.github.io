@@ -16,10 +16,10 @@
     if (reduce || seen) return done();
     body.classList.add('is-booting');
     const box = document.createElement('div'); box.className = 'boot'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<pre class="boot__log"></pre><div class="boot__bar"><i></i></div><div class="boot__skip">click / any key to skip</div>';
+    box.innerHTML = '<pre class="boot__log"></pre><div class="boot__bar"><i></i></div><div class="boot__skip">loading</div>';
     body.appendChild(box);
     const log = $('.boot__log', box), bar = $('.boot__bar i', box);
-    const L = [
+    const L = []; const OLD = [
       ['dim', 'CACTU-BIOS v9.0.01  (c) capsule corp.'],
       ['', '> mounting /home/' + nick + ' ...'],
       ['ok', '  [ OK ] strawberries.dll'],
@@ -38,7 +38,7 @@
         setTimeout(step, 150 + Math.random() * 110);
       } else {
         // ждём нажатия: без него браузер не разрешит включить музыку
-        const sk = $('.boot__skip', box); sk.textContent = '\u25B6 PRESS START'; sk.classList.add('is-start');
+        const sk = $('.boot__skip', box); sk.textContent = 'PRESS START'; sk.classList.add('is-start');
       }
     };
     const end = () => {
@@ -97,7 +97,7 @@
     if (reduce) return;
     const c = document.createElement('canvas'); c.className = 'ki'; c.setAttribute('aria-hidden', 'true'); body.prepend(c);
     const ctx = c.getContext('2d');
-    const COLORS = ['#3DDC97', '#8EC5FF', '#A78BFA', '#FF6B7A', '#F5C451'];
+    const COLORS = ['#bfe6cb', '#f2e2b6', '#e08d7c', '#bfe6cb', '#FBFDFF'];
     let W, H, parts = [];
     const S = 3;                                   // размер «пикселя»
     const resize = () => {

@@ -75,31 +75,40 @@
   else $('discord').hidden = true;
   // имя, значок и число участников подтягиваются из самого Discord; если не вышло, остаётся то, что в config.js
   const inv = D && (/discord\.gg\/([\w-]+)/.exec(D.href || '') || [])[1];
-  if (inv) fetch(`https://discord.com/api/v10/invites/${inv}?with_counts=true`).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
+  // строка из кусочков, которые не рвутся посередине: «50 members · 22 online»
+  const metaLine = (box, parts) => { box.textContent = ''; parts.forEach((t, i) => { box.appendChild(span('nb', (i ? '· ' : '') + t)); box.append(' '); }); };
+  const loadDiscord = () => fetch(`https://discord.com/api/v10/invites/${inv}?with_counts=true`).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
     const G = j.guild; if (!G) return;
     $('dcName').textContent = G.name;
-    $('dcMeta').textContent = `${j.approximate_member_count} members · ${j.approximate_presence_count} online`;
-    if (G.icon) { const ic = $('dcIcon'); ic.style.visibility = ''; ic.src = `https://cdn.discordapp.com/icons/${G.id}/${G.icon}.${G.icon.startsWith('a_') ? 'gif' : 'png'}?size=128`; ic.alt = G.name; }
+    metaLine($('dcMeta'), [`${j.approximate_member_count} members`, `${j.approximate_presence_count} online`]);
+    if (G.icon) { const ic = $('dcIcon'), u = `https://cdn.discordapp.com/icons/${G.id}/${G.icon}.${G.icon.startsWith('a_') ? 'gif' : 'png'}?size=128`; ic.style.visibility = ''; if (ic.src !== u) ic.src = u; ic.alt = G.name; }
   }).catch(() => {});
-
+  // цифры обновляются сами раз в минуту, пока вкладка открыта
+  if (inv) { loadDiscord(); setInterval(() => { if (!document.hidden) loadDiscord(); }, 60000); }
 
   // ---- links.json ----
   const menu = $('menu');
   (S.cards || []).forEach((c) => {
     const li = el('li', c.hl ? 'hl' : null); const a = el('a'); ext(a, c.href);
-    a.appendChild(svg(c.icon)); a.appendChild(span('key', `"${c.title}"`)); if (c.note) a.appendChild(span('val', c.note)); a.appendChild(span('arrow', '→'));
+    a.className = 'lwin';
+    const ic = span('lwin__ic'); ic.appendChild(svg(c.icon)); a.appendChild(ic);
+    const t = span('lwin__t'); t.appendChild(el('b', null, c.title)); const m = el('small'); t.appendChild(m); a.appendChild(t);
+    // live: "telegram" = рядом с подписью число подписчиков канала из posts.js (его обновляет робот)
+    const n = c.live === 'telegram' && P.subscribers;
+    metaLine(m, [n ? "" : c.note, n && `${n} ${n === '1' ? 'subscriber' : 'subscribers'}`].filter(Boolean));
+    a.appendChild(span('arrow', '→'));
     li.appendChild(a); menu.appendChild(li);
   });
 
   // ---- telegram.log ----
-  const fmt = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const fmt = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const p = (x) => String(x).padStart(2, '0'); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
   const HIDE = (S.tgHide || []).map(String);
   const postId = (p) => String((p.url || '').split('/').pop());
   const postPhotos = (p) => (HIDE.includes(postId(p)) ? [] : (p.photos || (p.photo ? [p.photo] : [])).filter(Boolean));
   const log = $('scores');
   (P.posts || []).slice(0, 4).forEach((p, i) => {
     const li = el('li'); const a = el('a'); ext(a, p.url);
-    const b = span('ball', '★'.repeat(Math.min(i + 1, 3))); b.style.fontSize = i ? '6px' : '8px'; a.appendChild(b);
+    a.appendChild(span('tgdot'));
     const t = el('time', null, fmt(p.date)); t.dateTime = p.date || ''; a.appendChild(t);
     a.appendChild(el('p', null, p.text || (p.photo ? '[photo]' : '')));
     const ph = postPhotos(p);
@@ -109,7 +118,7 @@
   if (P.demo) $('demoBadge').hidden = false;
   const ch = S.telegramChannel || P.channel;
   if (ch) { const m = $('tgMore'); m.href = `https://t.me/${ch}`; m.hidden = false; }
-  if (!(P.posts || []).length) log.appendChild(el('li', 'cm', '// no posts yet'));
+  if (!(P.posts || []).length) log.appendChild(el('li', 'cm', 'no posts yet'));
 
   // ---- projects/ ----
   const proj = $('proj');
@@ -126,7 +135,7 @@
     const tags = el('ul', 'pj__tags');
     (p.tags || []).forEach((t) => tags.appendChild(el('li', null, t)));
     card.appendChild(tags);
-    if (p.href) { const a = el('a', 'pj__go', 'open ↗'); ext(a, p.href); card.appendChild(a); }
+    if (p.href) { const a = el('a', 'pj__go', 'play'); ext(a, p.href); card.appendChild(a); }
     proj.appendChild(card);
   });
   if (!proj.children.length) $('projects').hidden = true;
@@ -135,7 +144,7 @@
   const reel = $('reel');
   (S.gifs || []).filter(Boolean).forEach((g) => {
     const f = el('figure', 'tile' + (g.px ? ' tile--px' : ''));
-    const box = el('div', 'tile__img'); const img = el('img');
+    const box = el('div', 'tile__img'); const img = el('img'); img.loading = 'lazy';
     img.src = g.giphy ? `https://media.giphy.com/media/${encodeURIComponent(g.giphy)}/giphy.gif` : safeUrl(g.src);
     img.alt = g.name || 'gif'; box.appendChild(img); f.appendChild(box);
     const cap = el('figcaption'); cap.appendChild(span('fn', g.name || ''));
@@ -172,21 +181,27 @@
   if (gbList && C.supabaseUrl && C.supabaseKey) {
     const API = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/comments';
     const H = { apikey: C.supabaseKey, 'Content-Type': 'application/json' };
-    const fmt = (d) => new Date(d).toISOString().slice(0, 16).replace('T', ' ');
+    const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    // на телефоне видно два последних, остальные по кнопке со стрелкой
+    let gbTotal = 0;
+    const gbAll = el('button', 'gb__all'); gbAll.type = 'button'; gbAll.hidden = true; gbAll.setAttribute('aria-controls', 'gbList'); gbList.after(gbAll);
+    const gbLabel = () => { const on = gbList.classList.contains('is-all'); gbAll.textContent = on ? 'show less ↑' : `show all comments (${gbTotal}) ↓`; gbAll.setAttribute('aria-expanded', on); };
+    gbAll.addEventListener('click', () => { const on = gbList.classList.toggle('is-all'); gbLabel(); if (!on) $('guestbook').scrollIntoView({ block: 'start' }); });
     const load = () => fetch(API + '?select=id,name,body,created_at&order=created_at.desc&limit=50', { headers: H })
       .then((r) => r.ok ? r.json() : Promise.reject(r.status))
       .then((rows) => {
         gbList.textContent = '';
-        if (!rows.length) { const li = el('li', 'cm'); li.textContent = '// no comments yet. be the first! ✨'; gbList.appendChild(li); return; }
+        if (!rows.length) { const li = el('li', 'cm'); li.textContent = 'no comments yet. be the first! ✨'; gbList.appendChild(li); return; }
         rows.forEach((c) => {
           const li = el('li', 'gb__item');
-          const meta = el('div', 'gb__meta'); meta.textContent = '[' + fmt(c.created_at) + '] ';
+          const meta = el('div', 'gb__meta'); meta.textContent = fmt(c.created_at);
           const who = el('b', 'gb__who'); who.textContent = (c.name || 'anonymous'); meta.appendChild(who);
           const body = el('p', 'gb__body'); body.textContent = c.body;
           li.appendChild(meta); li.appendChild(body); gbList.appendChild(li);
         });
+        gbAll.hidden = rows.length <= 2; gbTotal = rows.length; gbLabel();
       })
-      .catch(() => { gbList.textContent = ''; const li = el('li', 'cm'); li.textContent = '// could not load comments right now'; gbList.appendChild(li); });
+      .catch(() => { gbList.textContent = ''; const li = el('li', 'cm'); li.textContent = 'could not load comments right now'; gbList.appendChild(li); });
     load();
     const body = $('gbBody'), count = $('gbCount'), msg = $('gbMsg');
     body.addEventListener('input', () => { count.textContent = body.value.length + '/500'; });
@@ -196,16 +211,16 @@
       const text = body.value.trim(), name = gbForm.name.value.trim();
       if (!text) return;
       const last = +localStorage.getItem('gbLast') || 0;
-      if (Date.now() - last < 60000) { msg.textContent = '// slow down a bit, try again in a minute ⏳'; return; }
-      const btn = gbForm.querySelector('button'); btn.disabled = true; msg.textContent = '// sending…';
+      if (Date.now() - last < 60000) { msg.textContent = 'slow down a bit, try again in a minute ⏳'; return; }
+      const btn = gbForm.querySelector('button'); btn.disabled = true; msg.textContent = 'sending…';
       fetch(API, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ name: name || null, body: text }) })
         .then((r) => {
           if (!r.ok) throw r.status;
           localStorage.setItem('gbLast', Date.now());
           gbForm.reset(); count.textContent = '0/500'; load();
-          msg.textContent = '// thanks! your comment is posted 💚';
+          msg.textContent = 'thanks! your comment is posted 💚';
         })
-        .catch(() => { msg.textContent = '// oops, could not send. try again later'; })
+        .catch(() => { msg.textContent = 'oops, could not send. try again later'; })
         .finally(() => { btn.disabled = false; });
     });
   } else if (gbForm) { gbForm.hidden = true; }
@@ -252,7 +267,7 @@
   }
 
   // ---- искры по клику ----
-  const colors = ['#F5C451', '#FF6B7A', '#8EC5FF', '#3DDC97'];
+  const colors = ['#e08d7c', '#f2e2b6', '#bfe6cb', '#FBFDFF'];
   document.addEventListener('click', (e) => {
     if (reduce) return;
     for (let i = 0; i < 8; i++) {

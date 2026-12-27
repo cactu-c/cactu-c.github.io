@@ -1,0 +1,55 @@
+/* calm.css: тот же сайт, приглушённый зелёный, без «компьютера» */
+:root{
+  --bg:#587d61;--ed:#446650;--ed2:#3c5b47;--ed3:#4f7459;--line:#64886c;
+  --text:#fbfdf8;--muted:#d6e5d6;--cm:#c3d6c4;
+  --g:#bfe6cb;--m:#e08d7c;--c:#d5e8dc;--y:#f2e2b6;--v:#dcebd9;--o:#f0c4b0;--ink:#1f3529;
+}
+body{font-size:15px;background-image:none}
+body::after,.ide::before,.scrollbar,.dots,.titlebar__r,.cursor,.file__tab::after,.pj__path,#playerCode,.live,.hello__cmd>.g{display:none!important}
+.hello__nick.is-glitch{animation:none}.hello__nick::before,.hello__nick::after{display:none}
+.ide{box-shadow:none;border:0;border-radius:20px;overflow:visible;margin-top:20px}
+/* меню: обычные ссылки */
+.titlebar{top:0;justify-content:center;border:0;border-radius:20px 20px 0 0;background:var(--ed);backdrop-filter:none;padding:6px 14px}
+.tab,.tab:hover,.tab.is-on{border:0;box-shadow:none;background:none;font-size:14px;padding:10px 14px}
+.tab:hover,.tab.is-on{color:var(--g)}.tab.is-on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+/* первый экран */
+.hello__couple img,.corner img{filter:none}
+.hello__role{font-size:16px}.hello__on{font-size:12px;background:none}
+.cta,.cta:hover,.cta:focus-visible{color:var(--ink);animation:none}.cta:hover{background:#d6f2de}.cta__ic{color:var(--ink)}
+.btn2{border-color:var(--line)}
+/* блоки */
+.file__tab{font-size:17px;font-weight:800}
+.px{--b:var(--line);box-shadow:none;border-radius:12px;padding:16px;margin:0}
+.dcard__btn,.music__ctl button,.music__ctl .music__play{box-shadow:none;border-radius:8px}.dcard__btn,.music__ctl .music__play{color:var(--ink)}
+.dcard__none::before{display:none}.dcard__none,.dcard__who span,.dcard__cs{font-size:14px}
+.music__cover{outline:0;border-radius:10px}.music__body>.music__a{font-size:14px}.music__seek{font-size:13px}
+.trio{grid-template-columns:1.1fr 1fr 1.1fr}
+.player{align-items:center;gap:18px}.avatar{width:104px;height:122px;overflow:hidden}.avatar img{border-radius:0}.avatar:hover{box-shadow:none}
+.me__n{margin:0;font-weight:800;font-size:20px;color:var(--g)}.me__r{margin:6px 0 0;color:var(--muted)}
+.discord::before,.tilt::after{display:none}.discord small,.discord__join,.links .val,.gb__meta,.gb__label{font-size:13px}
+.links a{font-size:15px}.links .key{color:var(--text);white-space:normal}
+.log time{font-size:13px}.log p{font-size:16px}.log .ball{color:#a3201a}
+.pj:only-child{background:var(--ed2);border:0;border-radius:12px}.pj__st,.pj__tags li{font-size:13px}.pj__tags li::before{display:none}.pj__go{color:var(--ink);border-radius:10px}.pj:hover{box-shadow:none}
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible}.tile{width:auto;border:0}.tile__img{height:auto;aspect-ratio:5/3}.tile figcaption{border:0;font-size:14px;padding:9px 12px}
+.gb__item{border:0;border-radius:12px}.gb__meta{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:10px}.gb__who{color:var(--g);font-size:15px}
+.gb__form{border:0;border-radius:12px;padding:16px}.gb__input{background:var(--ed);border-color:#8aab91}.gb__input::placeholder{color:var(--cm)}.gb__send{border:0}
+/* домик */
+.beach{position:relative}.scene{height:190px;border:0}.scene__goku{height:76px}
+.status{justify-content:center;border:0;border-radius:0 0 20px 20px;background:var(--ed);font-size:13px;padding:14px 16px}.status__sp,.status>span:first-child{display:none}.status .blink{font:600 13px var(--mono);animation:none}
+.sbtn{border-radius:8px;padding:4px 12px}
+.vsay__more,.vsay::after{display:none}
+.boot{align-items:center;background:var(--bg)}.boot__log,.boot__bar{display:none}
+.boot::before{content:'';width:170px;height:125px;background:url(assets/gifs/goku-cloud.gif) center/contain no-repeat;image-rendering:pixelated}
+.boot__skip,.boot__skip.is-start{margin-top:22px;font-size:15px;color:var(--text)}
+.boot.is-out{animation:fade .4s forwards}@keyframes fade{to{opacity:0}}body.crt-on .ide{animation:none}
+body.ssj{--bg:#8d7540;--ed:#6b5628;--ed2:#5c4920;--ed3:#7d6632;--line:#a0884f;--g:#ffdf7a;--muted:#f1e5c6;--cm:#e6d6ae}body.ssj .ide{box-shadow:none}
+@media(max-width:1000px){.trio{grid-template-columns:1fr 1fr}.reel{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.trio #posts{grid-column:auto}.titlebar{justify-content:flex-start;padding:4px}.tab,.tab:hover,.tab.is-on{padding:10px}
+.scene{height:130px}.scene__goku{height:50px}}
+
+/* Веджита стоит на линии под ссылками */
+#links{position:relative;padding-bottom:146px}
+.corner,#links .corner{display:block;position:absolute;left:50%;right:auto;bottom:0;transform:translateX(-50%);z-index:2;line-height:0}
+#links .corner img{height:128px;display:block}
+.vegsay{position:absolute;left:calc(100% - 4px);right:auto;bottom:74px;width:150px;max-width:none;box-shadow:none;border-radius:8px;line-height:1.7;transform-origin:0 100%}
+.vegsay::after{display:none}

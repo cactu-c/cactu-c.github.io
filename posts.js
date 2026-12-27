@@ -2,7 +2,8 @@
 window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
-  "updated": "2026-12-27T13:20:45.527405+00:00",
+  "subscribers": "6",
+  "updated": "2026-12-27T15:08:10.833607+00:00",
   "posts": [
     {
       "date": "2026-12-26T01:32:29+00:00",

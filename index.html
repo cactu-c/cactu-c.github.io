@@ -7,15 +7,18 @@
   <meta name="description" content="> hello its me cactu_c">
   <meta property="og:title" content="cactu_c">
   <meta property="og:description" content="> hello its me cactu_c">
-  <meta name="theme-color" content="#0B0F1A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230B0F1A'/%3E%3Cpath fill='%233DDC97' d='M7 2h2v12H7zM4 6h1v3h2v1H4zM11 5h1v4H9V8h2z'/%3E%3Cpath fill='%23FF6B7A' d='M7 1h2v1H7z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#446650">
+  <link rel="icon" type="image/png" href="assets/decor/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/decor/touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612271700">
-  <link rel="stylesheet" href="fx.css?v=202612271700">
-  <link rel="stylesheet" href="polish.css?v=202612271700">
-  <link rel="stylesheet" href="widgets.css?v=202612271700">
+  <link rel="stylesheet" href="style.css?v=202612271">
+  <link rel="stylesheet" href="fx.css?v=202612271">
+  <link rel="stylesheet" href="polish.css?v=202612271">
+  <link rel="stylesheet" href="widgets.css?v=202612271">
+  <link rel="stylesheet" href="calm.css?v=202612271">
+  <link rel="stylesheet" href="decor.css?v=202612271">
 </head>
 <body>
   <div class="ide" id="top">
@@ -23,18 +26,19 @@
     <div class="titlebar">
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <nav class="tabs" aria-label="Sections">
-        <a class="tab is-on" href="#top">index.html</a>
-        <a class="tab" href="#links">links.json</a>
-        <a class="tab" href="#posts">telegram.log</a>
-        <a class="tab" href="#projects">projects/</a>
-        <a class="tab" href="#db">my interests</a>
-        <a class="tab" href="#guestbook">guestbook.log</a>
+        <a class="tab is-on" href="#top">hi</a>
+        <a class="tab" href="#links">links</a>
+        <a class="tab" href="#posts">telegram</a>
+        <a class="tab" href="#projects">projects</a>
+        <a class="tab" href="#db">interests</a>
+        <a class="tab" href="#guestbook">comments</a>
       </nav>
       <span class="titlebar__r">cactu_c · zsh</span>
     </div>
 
     <!-- ===== приветствие ===== -->
     <header class="hello">
+<i class="namek" aria-hidden="true"></i><i class="vine" aria-hidden="true"></i>
       <div class="hello__row">
         <button class="kiss hello__couple" type="button" aria-label="send love" title="click me ♥" data-kiss="assets/gifs/bv-close-kiss.gif?v=1" data-h="177" data-cx="62" data-cy="78"><img src="assets/gifs/bv-close-still.gif?v=1" alt=""><span class="kiss__bubble" aria-hidden="true">chu~</span></button>
         <h1 class="hello__cmd"><span class="g">&gt;</span> hello its me <span class="hello__nick" id="nick">cactu_c</span><span class="cursor" aria-hidden="true"></span></h1>
@@ -50,19 +54,19 @@
     <!-- ===== Discord + музыка ===== -->
     <div class="grid duo">
       <section class="file" id="status" aria-labelledby="f7">
-        <h2 class="file__tab" id="f7"><span class="v">◆</span> discord.exe</h2>
+        <h2 class="file__tab" id="f7">right now</h2>
         <div class="dcard px" id="dcard"></div>
       </section>
       <section class="file" id="playlist" aria-labelledby="f8">
-        <h2 class="file__tab" id="f8"><span class="m">♪</span> playlist.mp3</h2>
+        <h2 class="file__tab" id="f8">music</h2>
         <div class="music px" id="music" hidden></div>
       </section>
     </div>
 
     <!-- ===== три файла ===== -->
-    <main class="grid">
+    <main class="grid trio">
       <section class="file" aria-labelledby="f1">
-        <h2 class="file__tab" id="f1"><span class="v">JS</span> player.js</h2>
+        <h2 class="file__tab" id="f1">about me</h2>
         <div class="player">
           <div class="avatar" id="avatar">
             <svg class="pxcactus" viewBox="0 0 16 20" shape-rendering="crispEdges" aria-hidden="true">
@@ -75,24 +79,27 @@
               <path fill="#8A4F2E" d="M5 18h6v1H5z"/>
             </svg>
           </div>
-          <pre class="code" id="playerCode"></pre>
+          <div><p class="me__n">cactu_c</p><p class="me__r">infosec student, roblox dev, gamer</p></div><pre class="code" id="playerCode"></pre>
         </div>
         <p class="cm about" id="about"></p>
         <div class="socials" id="socials"></div>
       </section>
 
       <section class="file" id="links" aria-labelledby="f2">
-        <h2 class="file__tab" id="f2"><span class="y">{}</span> links.json</h2>
+        <h2 class="file__tab" id="f2">links</h2>
         <a class="discord" id="discord" href="#" target="_blank" rel="noopener">
           <img id="dcIcon" src="" alt="">
           <span><b id="dcName">Discord</b><small id="dcMeta">server</small></span>
-          <span class="discord__join">join ↗</span>
+          <span class="arrow">→</span>
         </a>
         <ul class="links" id="menu"></ul>
+        <figure class="corner">
+    <button class="veg" type="button" aria-label="Turn Vegeta Super Saiyan" title="click me!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
+  </figure>
       </section>
 
       <section class="file" id="posts" aria-labelledby="f3">
-        <h2 class="file__tab" id="f3"><span class="m">●</span> telegram.log <span class="live">tail -f</span></h2>
+        <h2 class="file__tab" id="f3">from my telegram</h2>
         <ol class="log" id="scores"></ol>
         <p class="cm" id="demoBadge" hidden>// demo · add a channel in config.js</p>
         <a class="more" id="tgMore" href="#" target="_blank" rel="noopener" hidden>open channel ↗</a>
@@ -101,62 +108,60 @@
 
     <!-- ===== проекты ===== -->
     <section class="file file--wide" id="projects" aria-labelledby="f6">
-      <h2 class="file__tab" id="f6"><span class="c">~</span> projects/ <span class="cm">· things i build</span></h2>
+      <h2 class="file__tab" id="f6">things i build</h2>
       <div class="proj" id="proj"></div>
     </section>
 
     <!-- ===== гифки ===== -->
     <section class="file file--wide" id="db" aria-labelledby="f4">
-      <h2 class="file__tab" id="f4"><span class="o">▸</span> my interests <span class="cm">· anime · games · dragon ball</span></h2>
+      <h2 class="file__tab" id="f4">my interests</h2>
       <div class="reel" id="reel"></div>
     </section>
 
     <!-- ===== гостевая книга ===== -->
     <section class="file file--wide" id="guestbook" aria-labelledby="f5">
-      <h2 class="file__tab" id="f5"><span class="g">#</span> guestbook.log <span class="cm">· comments · anonymous</span></h2>
+      <h2 class="file__tab" id="f5">comments</h2>
       <div class="gb">
-        <ol class="gb__list" id="gbList" aria-live="polite"><li class="cm">// loading comments…</li></ol>
+        <ol class="gb__list" id="gbList" aria-live="polite"><li class="cm">loading comments…</li></ol>
         <form class="gb__form" id="gbForm" autocomplete="off">
           <label class="gb__label" for="gbName">name <span class="cm">(optional)</span></label>
           <input class="gb__input" id="gbName" name="name" maxlength="40" placeholder="anonymous">
           <label class="gb__label" for="gbBody">comment</label>
           <textarea class="gb__input gb__text" id="gbBody" name="body" maxlength="500" rows="3" required placeholder="say hi to cactu_c ✨"></textarea>
           <input class="gb__hp" name="website" tabindex="-1" aria-hidden="true">
-          <div class="gb__row"><span class="cm" id="gbCount">0/500</span><button class="cta gb__send" type="submit">send ↵</button></div>
+          <div class="gb__row"><span class="cm" id="gbCount">0/500</span><button class="cta gb__send" type="submit">send</button></div>
           <p class="gb__msg" id="gbMsg" role="status"></p>
         </form>
       </div>
     </section>
 
     <!-- ===== Kame House (дорисованная панорама) ===== -->
-    <div class="scene" aria-hidden="true"><img class="scene__bg" src="assets/gifs/kame-house-wide.gif" alt=""><img class="scene__goku" src="assets/gifs/goku-cloud.gif" alt=""></div>
+    <div class="beach"><div class="scene" aria-hidden="true"><img class="scene__bg" src="assets/gifs/kame-house-sky.gif?v=1" alt=""><img class="scene__goku" src="assets/gifs/goku-cloud.gif" alt=""></div></div>
 
     <!-- ===== статус-бар ===== -->
     <footer class="status">
       <span class="status__main">⎇ main</span>
-      <span>1UP <b id="hudNick">cactu_c</b></span>
-      <span>HI-SCORE <b class="y" id="power">0</b></span>
-      <span class="blink">INSERT COIN</span>
+      <span hidden><b id="hudNick">cactu_c</b></span>
+      <span class="sbtn sbtn--pw">power <b id="power">0</b></span>
+      <span class="blink sbtn">insert coin</span>
       <button class="sbtn" id="themeBtn" type="button" aria-pressed="false">theme: base</button>
-      <button class="sbtn sbtn--star" id="secretsBtn" type="button" title="tournament of power">★ 0/6</button>
-      <span class="status__sp"></span>
+      <button class="sbtn sbtn--star" id="secretsBtn" type="button" title="tournament of power">★ secrets 0/6</button>
+      <span class="status__br"></span>
       <span>made with love &amp; strawberries</span>
       <span class="mut">kame house art: @igorsandman</span>
       <span>© <span id="year"></span></span>
     </footer>
   </div>
 
-  <!-- Веджита в углу: клик — супер-саян -->
-  <figure class="corner">
-    <button class="veg" type="button" aria-label="Turn Vegeta Super Saiyan" title="click me!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
-  </figure>
 
-  <script src="config.js?v=202612271700"></script>
-  <script src="posts.js?v=202612271700"></script>
-  <script src="script.js?v=202612271700"></script>
-  <script src="discord.js?v=202612271700"></script>
-  <script src="music.js?v=202612271700"></script>
-  <script src="secrets.js?v=202612271700"></script>
-  <script src="fx.js?v=202612271700"></script>
+  <script src="config.js?v=202612271"></script>
+  <script src="posts.js?v=202612271"></script>
+  <script src="script.js?v=202612271"></script>
+  <script src="discord.js?v=202612271"></script>
+  <script src="music.js?v=202612271"></script>
+  <script src="secrets.js?v=202612271"></script>
+  <script src="fx.js?v=202612271"></script>
+  <script src="reel.js?v=202612271"></script>
+  <script src="bret.js?v=202612271"></script>
 </body>
 </html>

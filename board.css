@@ -1,0 +1,48 @@
+/* комментарии: записки на пробковой доске */
+.gb__list{background:url(assets/decor/cork.png) 0 0/192px 192px;image-rendering:pixelated;box-shadow:0 0 0 4px #1f3529,0 0 0 12px #a57a5c,0 0 0 16px #1f3529;margin:16px;padding:22px 20px;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;align-content:start;scrollbar-color:#7d5a46 transparent}
+.gb__item,.gb__item+.gb__item{position:relative;border:0;min-height:0;padding:20px 14px 12px;background:#f2e6c4;box-shadow:4px 4px 0 rgba(60,38,24,.45)}
+.gb__item:nth-child(3n+2){background:#dfe9d0}.gb__item:nth-child(3n){background:#f3d3c4}
+.gb__item::before{content:'';position:absolute;left:50%;top:-10px;width:21px;height:24px;margin-left:-10px;background:url(assets/decor/pin.png) 0 0/100% 100%;image-rendering:pixelated}
+.gb__meta{flex-direction:row;justify-content:flex-start;flex-wrap:wrap;gap:2px 10px;color:#6c5a48}
+.gb__who{order:-1;color:#2b4a37;font-size:15px;overflow-wrap:anywhere}.gb__body{color:#26352c;margin:6px 0 0}
+.gb__list>.cm{grid-column:1/-1;color:#fff6dd}
+@media(min-width:1001px){.gb__list{min-height:calc(100% - 32px)}}
+@media(max-width:640px){.gb__list{grid-template-columns:1fr;margin:16px 16px 22px;padding:22px 16px}.gb__all:not([hidden]){margin:8px 4px 12px}}
+/* пластинка: крутится всегда, под музыку быстрее */
+.music{position:relative;--s:148px;--x:112px}.music__cover{z-index:1}
+.disc{position:absolute;z-index:0;width:var(--s);height:var(--s);left:var(--x);top:50%;margin-top:calc(var(--s) / -2);cursor:pointer}
+.disc i{display:block;width:100%;height:100%;background:url(assets/decor/vinyl.png?v=3) 0 0/100% 100%;image-rendering:pixelated;animation:rec 6s linear infinite;will-change:transform}
+.music.is-playing .disc i{animation-duration:2.2s}
+@keyframes rec{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(min-width:1001px){.music{grid-template-columns:254px minmax(0,1fr)}.music__body>.eq{width:96px;height:18px}.music__body>.music__a{font-size:15px}}
+@media(min-width:641px) and (max-width:1000px){.music{grid-template-columns:172px minmax(0,1fr);gap:0 12px;--s:104px;--x:78px}}
+@media(max-width:640px){.music{grid-template-columns:122px minmax(0,1fr);gap:0 10px;--s:80px;--x:60px}.disc{margin-top:0;top:20px}.music__ctl{gap:5px}.music__ctl button,.music__ctl .music__play{width:34px;height:34px;padding:9px}}
+/* фото: полароид на скотче */
+.avatar,.avatar:hover{width:128px;height:152px;overflow:visible;background:#f2e6c4;box-shadow:4px 4px 0 rgba(20,36,27,.5);margin:12px 6px 6px;display:block;padding:9px 9px 0}
+.avatar img{height:112px;object-position:50% 20%;display:block}
+.avatar::before{content:'';position:absolute;left:50%;top:-10px;width:52px;height:20px;margin-left:-26px;background:rgba(224,141,124,.88);box-shadow:inset 4px 0 0 rgba(255,255,255,.22),inset -4px 0 0 rgba(255,255,255,.22);z-index:1}
+.avatar::after{content:'me ♥';position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 13px/1 var(--mono);color:#6c5a48}
+/* игра идёт по телевизору, как в комнате */
+.pj.has-shot .pj__shot{position:relative;margin:34px 6px 12px;padding:16px 64px 16px 16px;background:#4b3a33;box-shadow:0 -4px 0 #1f3529,0 4px 0 #1f3529,-4px 0 0 #1f3529,4px 0 0 #1f3529,inset 0 4px 0 #6a5348,inset 0 -4px 0 #33261f}
+.pj__shot img{box-shadow:0 0 0 4px #1f3529}
+.tv__ant{position:absolute;left:50%;bottom:calc(100% + 4px);width:88px;height:28px;margin-left:-60px;background:linear-gradient(#1f3529,#1f3529) 8px 0/4px 16px,linear-gradient(#1f3529,#1f3529) 12px 14px/4px 14px,linear-gradient(#1f3529,#1f3529) 76px 0/4px 16px,linear-gradient(#1f3529,#1f3529) 72px 14px/4px 14px;background-repeat:no-repeat}
+.tv__knobs{position:absolute;right:16px;top:20px;width:32px;height:112px;background:linear-gradient(#f2e2b6,#f2e2b6) 4px 0/24px 16px,linear-gradient(#d98a7b,#d98a7b) 4px 28px/24px 16px,repeating-linear-gradient(#2a1f1a 0 4px,transparent 4px 10px) 4px 60px/24px 44px;background-repeat:no-repeat}
+.tv__foot{position:absolute;top:calc(100% + 4px);width:32px;height:8px;background:#1f3529}.tv__foot--l{left:36px}.tv__foot--r{right:36px}
+/* на доске: приглашение и стикер с Брэтом */
+.gb__inv{display:grid;place-items:center;min-height:84px;box-sizing:border-box;padding:8px;border:4px dashed rgba(255,246,221,.6);color:#fff6dd;font:700 14px/1.4 var(--mono);text-align:center;text-decoration:none;text-shadow:0 2px 0 #5d4231;transition:border-color .12s}
+.gb__inv:hover,.gb__inv:focus-visible{border-color:var(--m);outline:0}
+.gb__stk{position:relative;justify-self:center;align-self:start;width:78px;height:84px;padding:7px 7px 0;background:#fbfdf8;box-shadow:4px 4px 0 rgba(60,38,24,.45)}
+.gb__stk::before{content:'';position:absolute;left:50%;top:-10px;width:21px;height:24px;margin-left:-10px;background:url(assets/decor/pin.png) 0 0/100% 100%;image-rendering:pixelated}
+.gb__stk img{display:block;width:64px;height:64px;background:#8ab694;image-rendering:pixelated}
+@media(max-width:640px){.gb__stk,.gb__li{display:none}}
+/* Брэт в комнате танцует под музыку */
+.is-music .room__bret{animation:dance .8s steps(4) infinite}
+@keyframes dance{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,-8px)}50%{transform:translate(0,0) scaleX(-1)}75%{transform:translate(6px,-8px) scaleX(-1)}}
+@media(min-width:1001px){.gb__list{padding-bottom:10px;row-gap:20px}}
+/* новый Брэт в комментариях: пишет записку */
+@media(min-width:1001px){#gbForm{padding-bottom:132px}.gbbret{left:16px}.gbbret img{width:120px;height:120px}.gb__stk{width:94px;height:100px}.gb__stk img{width:80px;height:80px}.gb__inv{min-height:100px}}
+/* картинки плейса в телевизоре, между ними рябь */
+.pj__shot{cursor:pointer}.pj__shot img{aspect-ratio:16/9;object-fit:cover;image-rendering:auto}
+.pj__shot::after{content:'';position:absolute;inset:16px 64px 16px 16px;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,#dfe9d0 0 4px,#4b6b58 4px 8px,#1f3529 8px 12px,#8ab694 12px 16px)}
+.pj__shot.is-zap::after{animation:zap .32s steps(4)}
+@keyframes zap{0%{opacity:.75;background-position:0 0}50%{opacity:.5;background-position:0 12px}100%{opacity:0;background-position:0 28px}}

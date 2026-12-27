@@ -43,6 +43,9 @@
   spot('sit down & write a comment', [190, 92, 27, 21], go('guestbook'));
   spot('hi, i am Bret', [117, 77, 24, 30], (t) => { b = (b + 1) % BR.length; t.textContent = BR[b]; bret.classList.remove('is-hop'); void bret.offsetWidth; bret.classList.add('is-hop'); });
 
+  // крутящаяся пластинка в плеере: клик включает и выключает музыку
+  const mus = document.getElementById('music');
+  if (mus) { const d = el('div', 'disc'); d.setAttribute('aria-hidden', 'true'); d.appendChild(el('i')); d.onclick = () => mus.querySelector('[data-a="play"]').click(); mus.appendChild(d); }
   // пластинка знает, играет ли музыка
   const m = document.getElementById('music');
   if (m) { const sync = () => { const on = m.classList.contains('is-playing'); room.classList.toggle('is-music', on); vinyl.firstChild.textContent = on ? 'pause music' : 'play music'; }; new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'] }); sync(); }

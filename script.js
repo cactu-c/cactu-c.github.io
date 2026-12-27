@@ -125,6 +125,18 @@
   const ST = { live: '● live', wip: '◐ wip', done: '✓ done', school: '✎ school' };
   (S.projects || []).forEach((p) => {
     const st = ST[p.status] ? p.status : 'wip';
+    // телевизор листает картинки со страницы плейса (game.js обновляется сам); клик переключает канал
+    const tv = (f, i, spare) => {
+      const list = (window.GAME_SHOTS || []).length ? window.GAME_SHOTS : [spare];
+      let n = 0, t; i.src = list[0];
+      if (list.length < 2) return;
+      const next = () => {
+        clearTimeout(t); n = (n + 1) % list.length;
+        const pre = new Image(), go = (ok) => { if (ok) { i.src = pre.src; f.classList.remove('is-zap'); void f.offsetWidth; f.classList.add('is-zap'); } t = setTimeout(next, 5000); };
+        pre.onload = () => go(true); pre.onerror = () => go(false); pre.src = list[n];
+      };
+      f.title = 'next channel'; f.addEventListener('click', next); t = setTimeout(next, 5000);
+    };
     const card = el('article', 'pj pj--' + st);
     const top = el('div', 'pj__top');
     top.appendChild(span('pj__path', '~/projects/' + (p.slug || '')));
@@ -133,7 +145,7 @@
     card.appendChild(el('h3', 'pj__name', p.name || ''));
     if (p.desc) card.appendChild(el('p', 'pj__desc', p.desc));
     if ((p.facts || []).length) { const f = el('ul', 'pj__facts'); p.facts.forEach((t) => f.appendChild(el('li', null, t))); card.appendChild(f); }
-    if (p.shot) { const f = el('figure', 'pj__shot'), i = el('img'); i.src = p.shot; i.alt = 'screenshot of ' + p.name; f.appendChild(i); card.appendChild(f); card.classList.add('has-shot'); }
+    if (p.shot) { const f = el('figure', 'pj__shot'), i = el('img'); i.alt = 'pictures of ' + p.name; tv(f, i, p.shot); f.append(i, span('tv__ant'), span('tv__knobs'), span('tv__foot tv__foot--l'), span('tv__foot tv__foot--r')); card.appendChild(f); card.classList.add('has-shot'); }
     const tags = el('ul', 'pj__tags');
     (p.tags || []).forEach((t) => tags.appendChild(el('li', null, t)));
     card.appendChild(tags);
@@ -201,6 +213,10 @@
           const body = el('p', 'gb__body'); body.textContent = c.body;
           li.appendChild(meta); li.appendChild(body); gbList.appendChild(li);
         });
+        // свободное место на доске
+        const inv = el('li', 'gb__li'), ia = el('a', 'gb__inv', 'your note could be here ✎'); ia.href = '#gbForm';
+        ia.addEventListener('click', (e) => { e.preventDefault(); $('gbBody').focus(); }); inv.appendChild(ia);
+        const stk = el('li', 'gb__stk'), si = el('img'); si.src = 'assets/gifs/bret-wave.gif'; si.alt = 'Bret'; stk.appendChild(si); gbList.append(inv, stk);
         gbAll.hidden = rows.length <= 2; gbTotal = rows.length; gbLabel();
       })
       .catch(() => { gbList.textContent = ''; const li = el('li', 'cm'); li.textContent = 'could not load comments right now'; gbList.appendChild(li); });

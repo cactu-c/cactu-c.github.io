@@ -46,7 +46,7 @@
   const form = document.getElementById('gbForm');
   if (form) {
     const b = document.createElement('div'); b.className = 'gbbret'; b.setAttribute('aria-hidden', 'true');
-    b.innerHTML = '<img src="assets/gifs/bret.gif" alt=""><span>say something nice!</span>';
+    b.innerHTML = '<img src="assets/gifs/bret-note.gif" alt=""><span>say something nice!</span>';
     form.appendChild(b);
   }
   later(show, rnd(...FIRST));

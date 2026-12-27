@@ -19,10 +19,42 @@
     return a.application_id && /^\d+$/.test(k) ? `https://cdn.discordapp.com/app-assets/${a.application_id}/${k}.png?size=160` : '';
   };
 
+  const found = {};
+  const norm = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function cover(song, artist) {
+    const key = song + '|' + artist;
+    if (found[key]) return found[key];
+    const t = norm(song), w = norm(artist);
+    const same = (name, by) => { const a = norm(by); return t && w && norm(name) === t && (a === w || (' ' + a + ' ').includes(' ' + w + ' ') || (' ' + w + ' ').includes(' ' + a + ' ')); };
+    const apple = (country) => fetch('https://itunes.apple.com/search?' + new URLSearchParams({ term: song + ' ' + artist, entity: 'song', limit: 15, country }))
+      .then((r) => r.json()).then((j) => { const x = (j.results || []).find((y) => same(y.trackName, y.artistName)); return x && x.artworkUrl100 ? x.artworkUrl100.replace('100x100', '200x200') : ''; }).catch(() => '');
+    return (found[key] = apple('US').then((u) => u || deezer(song + ' ' + artist, same)).then((u) => u || apple('GB')));
+  }
+  // Deezer отвечает только скриптом, поэтому спрашиваем его из закрытой рамки: к странице у него доступа нет
+  function deezer(q, same) {
+    return new Promise((done) => {
+      const f = el('iframe'); f.hidden = true; f.setAttribute('sandbox', 'allow-scripts');
+      const end = (u) => { clearTimeout(late); removeEventListener('message', got); f.remove(); done(u); };
+      const got = (e) => {
+        if (e.source !== f.contentWindow) return;
+        const x = (Array.isArray(e.data) ? e.data : []).find((y) => y && same(y.t, y.a) && /^https:\/\/[\w.-]+\.dzcdn\.net\//.test(y.c));
+        end(x ? x.c : '');
+      };
+      const late = setTimeout(() => end(''), 8000);
+      addEventListener('message', got);
+      const url = 'https://api.deezer.com/search?' + new URLSearchParams({ q, limit: 25, output: 'jsonp', callback: 'cb' });
+      f.srcdoc = '<script>function cb(d){parent.postMessage((d.data||[]).map(function(x){return{t:x.title,a:x.artist.name,c:x.album.cover_medium}}),"*")}<\/script><script src="' + url.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"><\/script>';
+      document.body.appendChild(f);
+    });
+  }
+
   function row(o) {
     const r = el('div', 'act');
     const pic = el('div', 'act__pic', (o.title || '?').slice(0, 1).toUpperCase());
-    if (o.img) { const i = el('img'); i.alt = ''; i.onerror = () => i.remove(); i.src = o.img; pic.appendChild(i); }
+    const put = (src, onfail) => { const i = el('img'); i.alt = ''; i.onerror = () => { i.remove(); if (onfail) onfail(); }; i.src = src; pic.appendChild(i); };
+    // Discord не всегда присылает обложку: тогда ищем её сами в Apple и Deezer
+    const find = () => { if (o.song) cover(o.song[0], o.song[1]).then((u) => { if (u) put(u); }); };
+    if (o.img) put(o.img, find); else find();
     const t = el('div', 'act__txt');
     t.appendChild(el('small', null, o.kind)); t.appendChild(el('b', null, o.title));
     if (o.sub) t.appendChild(el('span', null, o.sub));
@@ -70,7 +102,7 @@
     if (sp) rows.push(row({ kind: 'Listening to Spotify', title: sp.song, sub: sp.artist, img: sp.album_art_url, start: sp.timestamps && sp.timestamps.start, end: sp.timestamps && sp.timestamps.end }));
     acts.filter((a) => a.type !== 4 && !(sp && a.name === 'Spotify')).slice(0, 3).forEach((a) => {
       const t = a.timestamps || {};
-      rows.push(row({ kind: VERB[a.type] || 'Playing', title: a.name, sub: [a.details, a.state].filter(Boolean).join(' · '), img: asset(a), start: t.start, end: a.type === 2 ? t.end : 0 }));
+      rows.push(row({ kind: VERB[a.type] || 'Playing', title: a.name, sub: [a.details, a.state].filter(Boolean).join(' · '), img: asset(a), song: a.type === 2 && a.details ? [a.details, a.state] : null, start: t.start, end: a.type === 2 ? t.end : 0 }));
     });
     if (rows.length) { const l = el('div', 'dcard__acts'); l.append(...rows); box.appendChild(l); }
     else if (d) box.appendChild(el('p', 'dcard__none', st === 'offline' ? 'zzz... offline' : 'chilling. no game running'));

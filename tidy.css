@@ -1,0 +1,34 @@
+/* ===== ровные блоки (по отзыву) ===== */
+/* музыка: крупнее обложка и текст */
+@media(min-width:1001px){
+.music{grid-template-columns:164px minmax(0,1fr);gap:0 24px}
+.music__cover{width:156px;height:156px}
+.music__body>.music__t{font-size:12px;margin-top:8px;-webkit-line-clamp:2}
+.music__body>.music__a{font-size:16px;margin-top:2px}
+.music__seek{margin-top:10px;font-size:14px}
+.music__ctl{gap:10px;margin-top:8px}
+.music__ctl button{width:36px;height:36px;padding:9px}.music__ctl .music__play{width:48px;padding:9px 15px}
+.music__ctl svg{width:18px;height:18px}.music__vol{width:96px}
+}
+/* три колонки: телеграм — 3 поста и кнопка */
+.more:not([hidden]){display:block;margin:18px 4px 4px;padding:11px;text-align:center;font:600 14px var(--mono);color:var(--g);background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line);transition:box-shadow .12s}
+.more:hover,.more:focus-visible{outline:0;box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m)}
+/* карточка игры: больше картинка, меньше пустоты */
+@media(min-width:801px){
+.pj.has-shot:only-child{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:0;padding:20px;column-gap:28px;grid-template-rows:auto auto auto auto auto 1fr;row-gap:10px}
+.pj.has-shot .pj__shot{grid-row:1/7}
+.pj.has-shot:only-child .pj__name{font-size:28px}
+.pj.has-shot:only-child .pj__desc{max-width:none;font-size:17px}
+.pj.has-shot:only-child .pj__go{align-self:end}
+}
+/* стрелки не на картинках, а в строке заголовка */
+#db .reelnav{display:flex;gap:18px;margin:0;top:22px;right:34px;left:auto;bottom:auto;height:auto}
+#db .reelnav button,#db .reelnav button:first-child,#db .reelnav button:last-child{position:static;width:38px;height:38px;padding:9px 12px}
+@media(max-width:640px){#db .reelnav{right:24px;top:18px}}
+/* комментарии: список той же высоты, что форма, дальше листается внутри */
+@media(min-width:1001px){.gb__list{max-height:none;height:0;min-height:calc(100% - 8px)}.gb__form{position:relative;top:0}}
+/* между комнатой и Kame House */
+#room{padding-bottom:26px}
+.berryline{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0 0}
+.berryline::before,.berryline::after{content:'';width:120px;height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.berryline img{width:27px;height:27px;image-rendering:pixelated;display:block}

@@ -106,7 +106,7 @@
   const postId = (p) => String((p.url || '').split('/').pop());
   const postPhotos = (p) => (HIDE.includes(postId(p)) ? [] : (p.photos || (p.photo ? [p.photo] : [])).filter(Boolean));
   const log = $('scores');
-  (P.posts || []).slice(0, 4).forEach((p, i) => {
+  (P.posts || []).slice(0, 3).forEach((p, i) => {
     const li = el('li'); const a = el('a'); ext(a, p.url);
     a.appendChild(span('tgdot'));
     const t = el('time', null, fmt(p.date)); t.dateTime = p.date || ''; a.appendChild(t);

@@ -46,8 +46,6 @@
 .pj__shot::after{content:'';position:absolute;inset:16px 64px 16px 16px;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,#dfe9d0 0 4px,#4b6b58 4px 8px,#1f3529 8px 12px,#8ab694 12px 16px)}
 .pj__shot.is-zap::after{animation:zap .32s steps(4)}
 @keyframes zap{0%{opacity:.75;background-position:0 0}50%{opacity:.5;background-position:0 12px}100%{opacity:0;background-position:0 28px}}
-/* полоска под лентой интересов и подсказка у комнаты */
-.reelbar{position:relative;height:8px;margin:14px 4px 0;background:var(--ed2);box-shadow:0 0 0 4px var(--k)}
-.reelbar i{position:absolute;top:0;bottom:0;background:#d98a7b}
+/* подсказка у комнаты */
 .room__hint{margin:-6px 0 14px;font:600 14px/1.4 var(--mono);color:#cfe3d2}
 .pj__tags li{color:#e4f3e6}

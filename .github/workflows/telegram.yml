@@ -17,9 +17,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/fetch_telegram.py
+      - run: python scripts/fetch_game.py
       - name: Commit if changed
         run: |
-          git add -A posts.js assets/tg
+          git add -A posts.js assets/tg game.js assets/game
           if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
           git config user.name "posts-bot"
           git config user.email "posts-bot@users.noreply.github.com"

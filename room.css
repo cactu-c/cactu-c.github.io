@@ -36,3 +36,12 @@
 @media(max-width:800px){.pj.has-shot:only-child .pj__go{align-self:flex-start}}
 @media(max-width:800px){.pj.has-shot:only-child{align-items:flex-start}}
 #room{border-bottom:0}
+/* море внизу просто картинка */
+.scene{cursor:default}
+/* верхнее меню: своя тёмная полка с пиксельным краем */
+.titlebar{background:#2f4a3a!important;border:0!important;box-shadow:0 4px 0 #8ab694,0 8px 0 #1f3529;z-index:40}
+.titlebar .tab{color:#d5e8dc}
+.titlebar .tab:hover,.titlebar .tab.is-on{color:#f2e2b6}
+.titlebar .tab.is-on::after{background:#f2e2b6}
+.hello .vine{margin-top:8px}
+.file,.ide{scroll-margin-top:66px}

@@ -60,7 +60,7 @@
   line(span('p', '};'));
   let n = 0;
   const hud = $('power');
-  const pt = setInterval(() => { n = Math.min(9001, n + 211); pw.textContent = n; hud.textContent = String(n).padStart(6, '0'); if (n >= 9001) { pw.textContent = '9001 // over 9000!'; clearInterval(pt); } }, reduce ? 1 : 25);
+  const pt = setInterval(() => { n = Math.min(9001, n + 211); pw.textContent = n; if (hud) hud.textContent = String(n).padStart(6, '0'); if (n >= 9001) { pw.textContent = '9001 // over 9000!'; clearInterval(pt); } }, reduce ? 1 : 25);
 
   const so = $('socials');
   Object.entries(S.socials || {}).forEach(([k, url]) => {

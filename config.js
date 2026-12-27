@@ -53,7 +53,7 @@ window.SITE = {
     youtube: "",   // впиши ссылку, и кнопка появится
     pinterest: "https://www.pinterest.com/cactu_c/",
     roblox: "",    // ссылка на твой профиль в Roblox
-    github: "",    // пригодится для учёбы/портфолио
+    github: "https://github.com/cactu-c",    // пригодится для учёбы/портфолио
   },
 
   // Твой Discord-сервер (имя, значок и число участников обновляются сами по ссылке href)
@@ -75,6 +75,8 @@ window.SITE = {
     {
       name: "AFTER DARK RP", slug: "after-dark", status: "live",
       desc: "roleplay town on roblox: a rainy-night bar, NPCs with their own daily routines, dialogues in 4 languages, shops, coins & a weather system.",
+      shot: "assets/decor/bar.png?v=2",
+      facts: ["3.4k visits", "113 favourites", "up to 25 players"],
       tags: ["luau", "roblox studio", "npc ai"],
       href: "https://www.roblox.com/games/127291730553878",
     },

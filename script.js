@@ -132,6 +132,8 @@
     card.appendChild(top);
     card.appendChild(el('h3', 'pj__name', p.name || ''));
     if (p.desc) card.appendChild(el('p', 'pj__desc', p.desc));
+    if ((p.facts || []).length) { const f = el('ul', 'pj__facts'); p.facts.forEach((t) => f.appendChild(el('li', null, t))); card.appendChild(f); }
+    if (p.shot) { const f = el('figure', 'pj__shot'), i = el('img'); i.src = p.shot; i.alt = 'screenshot of ' + p.name; f.appendChild(i); card.appendChild(f); card.classList.add('has-shot'); }
     const tags = el('ul', 'pj__tags');
     (p.tags || []).forEach((t) => tags.appendChild(el('li', null, t)));
     card.appendChild(tags);

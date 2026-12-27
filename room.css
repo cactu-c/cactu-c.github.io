@@ -1,0 +1,38 @@
+/* комната */
+#room{padding-bottom:34px}
+.roomwrap{margin:4px;box-shadow:0 -4px 0 #64886c,0 4px 0 #64886c,-4px 0 0 #64886c,4px 0 0 #64886c;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.roomwrap::-webkit-scrollbar{display:none}
+.room{position:relative;aspect-ratio:264/116;min-width:760px;overflow:hidden;background:#567a60}
+.room img{position:absolute;display:block;image-rendering:pixelated;object-fit:cover;max-width:none}
+.room .room__bg{inset:0;width:100%;height:100%}
+.room__poster{box-shadow:0 0 0 3px #f2e2b6,0 0 0 6px #1f3529}
+.room .room__bret{object-fit:contain;object-position:50% 100%}
+.room__bret.is-hop{animation:hop .35s steps(4)}@keyframes hop{50%{transform:translateY(-12px)}}
+.room__code{position:absolute;display:flex;flex-direction:column;justify-content:space-evenly}
+.room__code i{height:3px;background:#8ccb94;width:60%;animation:code 4s steps(8) infinite}
+.room__code i:nth-child(2){background:#f2e2b6;width:80%;animation-delay:-1s}.room__code i:nth-child(3){background:#d98a7b;width:45%;margin-left:12%;animation-delay:-2s}.room__code i:nth-child(4){width:65%;margin-left:12%;animation-delay:-3s}.room__code i:nth-child(5){background:#bfe3c8;width:30%}
+@keyframes code{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}.room__code i{transform-origin:0 0}
+.room__notes{position:absolute;opacity:0;pointer-events:none}.is-music .room__notes{opacity:1}
+.room__notes i{position:absolute;bottom:0;left:10%;width:8px;height:8px;background:#f2e2b6;box-shadow:4px -4px 0 #f2e2b6,4px -8px 0 #f2e2b6,4px -12px 0 #f2e2b6,8px -12px 0 #f2e2b6;animation:note 2.4s steps(10) infinite}
+.room__notes i:nth-child(2){left:42%;animation-delay:-.8s}.room__notes i:nth-child(3){left:74%;animation-delay:-1.6s}
+@keyframes note{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+.room__spot{position:absolute;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.room__spot:focus{outline:none}
+@media(hover:hover){.room__spot:hover .room__tip{opacity:1}}
+.room__spot:hover,.room__spot:focus-visible{z-index:3}
+.room__tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);padding:6px 10px;background:#f2e2b6;color:#1f3529;font:700 13px/1.2 var(--mono,monospace);white-space:nowrap;opacity:0;pointer-events:none}
+.room__spot:focus .room__tip{opacity:1}
+.is-low .room__tip{bottom:auto;top:calc(100% + 12px)}.is-l .room__tip{left:0;transform:none}.is-r .room__tip{left:auto;right:0;transform:none}
+/* карточка игры */
+.pj__facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0;padding:0;list-style:none;font-weight:700;font-size:14px;color:var(--y)}
+.pj.has-shot:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:32px;align-content:start;background:var(--ed2);padding:26px}
+.pj.has-shot>*{grid-column:1}.pj.has-shot .pj__shot{grid-column:2;grid-row:1/8;margin:4px;align-self:center;box-shadow:0 -4px 0 #f2e2b6,0 4px 0 #f2e2b6,-4px 0 0 #f2e2b6,4px 0 0 #f2e2b6}
+.pj__shot img{display:block;width:100%;image-rendering:pixelated}
+.pj.has-shot .pj__go{justify-self:start;margin-top:8px}
+@media(max-width:800px){.pj.has-shot:only-child{display:flex;padding:18px}.pj.has-shot .pj__shot{order:-1;align-self:stretch}}
+@media(prefers-reduced-motion:reduce){.room *,.room__code i{animation:none!important}}
+#room{--i:url(assets/decor/i-room.png)}
+.pj.has-shot:only-child .pj__go{grid-column:1;grid-row:auto;align-self:start;justify-self:start;margin:14px 4px 4px}
+@media(max-width:800px){.pj.has-shot:only-child .pj__go{align-self:flex-start}}
+@media(max-width:800px){.pj.has-shot:only-child{align-items:flex-start}}
+#room{border-bottom:0}

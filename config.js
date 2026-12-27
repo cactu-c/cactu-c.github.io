@@ -92,6 +92,9 @@ window.SITE = {
   gifs: [
     { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "bulma vs vegeta", px: true },
     { src: "assets/gifs/city-hunter-px.gif?v=2", name: "city hunter", px: true },
+    { src: "assets/gifs/super-sonico-px.gif", name: "super sonico", px: true },
+    { src: "assets/gifs/look-back-px.gif", name: "look back", px: true },
+    { src: "assets/gifs/vinyl-px.gif", name: "vinyl records", px: true },
     { src: "assets/gifs/devil-may-cry-px.gif", name: "devil may cry", px: true },
     { src: "assets/gifs/graveyard-fight-px.gif", name: "chainsaw man", px: true },
     { src: "assets/gifs/night-scene-px.gif", name: "fallout", px: true },
@@ -107,7 +110,6 @@ window.SITE = {
     { src: "assets/gifs/re-zero-px.gif", name: "re:zero", px: true },
     { src: "assets/gifs/maomao-px.gif", name: "apothecary diaries", px: true },
     { src: "assets/gifs/atomic-heart-px.gif", name: "atomic heart", px: true },
-    { src: "assets/gifs/genshin-impact-px.gif", name: "genshin impact", px: true },
     { src: "assets/gifs/stardew-valley-px.gif", name: "stardew valley", px: true },
     { src: "assets/gifs/warhammer-px.gif", name: "warhammer 40k", px: true },
     { src: "assets/gifs/mouthwashing-px.gif?v=2", name: "mouthwashing", px: true },

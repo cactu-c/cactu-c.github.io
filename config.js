@@ -92,9 +92,9 @@ window.SITE = {
   gifs: [
     { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "bulma vs vegeta", px: true },
     { src: "assets/gifs/city-hunter-px.gif?v=2", name: "city hunter", px: true },
+    { src: "assets/gifs/vinyl-px.gif", name: "vinyl records", px: true },
     { src: "assets/gifs/super-sonico-px.gif", name: "super sonico", px: true },
     { src: "assets/gifs/look-back-px.gif", name: "look back", px: true },
-    { src: "assets/gifs/vinyl-px.gif", name: "vinyl records", px: true },
     { src: "assets/gifs/devil-may-cry-px.gif", name: "devil may cry", px: true },
     { src: "assets/gifs/graveyard-fight-px.gif", name: "chainsaw man", px: true },
     { src: "assets/gifs/night-scene-px.gif", name: "fallout", px: true },

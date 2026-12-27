@@ -1,0 +1,88 @@
+/* ==========================================================
+   widgets.css — пиксельные карточки: Discord и плеер, экран PRESS START
+   ========================================================== */
+.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.duo .file{border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+
+/* пиксельная рамка со ступенчатыми углами */
+.px{--b:var(--line);position:relative;flex:1;margin:4px;padding:18px;background:var(--ed2);
+  box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 rgba(0,0,0,.22),inset 4px 4px 0 0 rgba(255,255,255,.03)}
+
+.boot__skip.is-start{font-size:16px;color:var(--y);animation:blink 1s steps(1) infinite}
+.hello__on[data-s=idle]{color:var(--y);border-color:currentColor;background:none} .hello__on[data-s=idle] i{background:var(--y)}
+.hello__on[data-s=dnd]{color:var(--m);border-color:currentColor;background:none} .hello__on[data-s=dnd] i{background:var(--m)}
+.hello__on[data-s=offline]{color:var(--muted);border-color:var(--line);background:none} .hello__on[data-s=offline] i{background:var(--cm);animation:none}
+
+/* ---------- кнопки ---------- */
+.dcard__btn,.music__ctl button{border:0;border-radius:0;cursor:pointer;color:#0B0F1A;background:var(--g);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.25)}
+.dcard__btn:hover,.music__ctl button:hover{filter:brightness(1.12)}
+.dcard__btn:active,.music__ctl button:active{box-shadow:inset 3px 3px 0 rgba(0,0,0,.25);transform:translateY(1px)}
+.dcard__btn:focus-visible,.music button:focus-visible,.music input:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+
+/* ---------- Discord ---------- */
+.dcard__head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.dcard__av{position:relative;flex:none;width:88px;height:88px;margin:8px}
+.dcard__av > img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dcard__av:not(.has-deco) > img{box-shadow:0 0 0 4px var(--g)}
+.dcard__av > .dcard__deco{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;border-radius:0;object-fit:contain;pointer-events:none}
+.dot{position:absolute;right:0;bottom:0;width:16px;height:16px;background:var(--cm);box-shadow:0 0 0 4px var(--ed2),inset -4px -4px 0 rgba(0,0,0,.25)}
+.dot--online{background:var(--g)} .dot--idle{background:var(--y)} .dot--dnd{background:var(--m)}
+.dcard__who{flex:1;min-width:120px}
+.dcard__who b{display:block;font:14px/1.5 var(--px);color:var(--text);overflow-wrap:anywhere}
+.dcard__who span{font-size:13px;color:var(--muted)}
+.dcard__cs{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere} .dcard__cs img{height:24px;vertical-align:-5px}
+.dcard__btn{padding:12px 14px;font:10px/1 var(--px);text-decoration:none}
+.dcard__none{margin:18px 0 0;color:var(--muted);font-size:13px} .dcard__none::before{content:'> ';color:var(--g)}
+.dcard__acts{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:4px dotted var(--line)}
+.act{display:flex;align-items:center;gap:14px}
+.act__pic{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center;background:var(--ed3);color:var(--g);font:18px var(--px);overflow:hidden}
+.act__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.act__txt{flex:1;min-width:0;display:grid}
+.act__txt small{font-size:12px;color:var(--v)}
+.act__txt b{font-size:15px} .act__txt b,.act__txt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act__txt span{font-size:13px;color:var(--muted)}
+.act__time{font:10px var(--px);color:var(--y)}
+.act__bar{height:8px;margin-top:6px;background:var(--ed3)} .act__bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--g) 0 6px,transparent 6px 8px)}
+
+/* ---------- плеер ---------- */
+.music{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 24px;align-content:center}
+.music__cover{position:relative;overflow:hidden;width:200px;height:200px;background:var(--ed3);outline:4px solid var(--m);margin:4px}
+/* видео шире рамки: квадратная обложка из середины кадра заполняет её целиком */
+.music__cover iframe{position:absolute;left:50%;top:0;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%);border:0}
+.music__cover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .4s}
+.music__cover > img.is-hq{transform:scale(1.34)}
+.music.is-video:not(.is-file) .music__cover > img{opacity:0}
+.music.is-file iframe,.music.is-file #ytBox{display:none}
+.music__body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.music__now{font:9px/1 var(--px);color:var(--muted)} .is-playing .music__now{color:var(--m)}
+.music__t{margin-top:12px;font:14px/1.6 var(--px);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.music__a{color:var(--muted);min-height:1.65em}
+.eq{width:100%;max-width:256px;height:48px;margin:8px 0 6px;image-rendering:pixelated;object-fit:contain;object-position:0 100%}
+.music__seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.music input[type=range]{-webkit-appearance:none;appearance:none;height:24px;margin:0;min-width:0;background:none;cursor:pointer}
+.music__seek input{flex:1}
+.music input::-webkit-slider-runnable-track{height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--ed2) 6px 8px),linear-gradient(90deg,var(--g) var(--p,0%),var(--line) var(--p,0%))}
+.music input::-moz-range-track{height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--ed2) 6px 8px),linear-gradient(90deg,var(--g) var(--p,0%),var(--line) var(--p,0%))}
+/* бегунок: жемчужина дракона */
+.music__seek input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-5px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE3A8 0 18%,#F7A33B 45%,#D9711E 100%)}
+.music__seek input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE3A8 0 18%,#F7A33B 45%,#D9711E 100%)}
+.music__vol::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:18px;margin-top:-4px;background:var(--text)}
+.music__vol::-moz-range-thumb{width:8px;height:18px;border:0;border-radius:0;background:var(--text)}
+.music__ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.music__ctl button{width:40px;height:40px;padding:10px;background:var(--ed3);color:var(--text)}
+.music__ctl .music__play{width:48px;padding:10px 14px;background:var(--g);color:#0B0F1A}
+.music__ctl button:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+.music__ctl svg{display:block;width:20px;height:20px;fill:currentColor}
+.music__ctl .music__mute{margin-left:auto} .music__vol{width:88px}
+.music__list{grid-column:1 / -1;list-style:none;margin:18px 0 0;padding:12px 0 0;border-top:4px dotted var(--line);max-height:220px;overflow:auto}
+.music__list button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;width:100%;padding:9px 8px;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.music__list button:hover{background:var(--ed3)} .music__list span,.music__list small{color:var(--muted);font-size:13px}
+.music__list b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music__list [aria-current]{background:var(--ed3)} .music__list [aria-current] b{color:var(--g)}
+
+@media (max-width:1000px){.duo{grid-template-columns:minmax(0,1fr)} .duo .file{border-right:0}}
+@media (max-width:640px){
+  .px{padding:16px} .music{grid-template-columns:minmax(0,1fr);gap:18px}
+  .music__cover{width:auto;height:210px} .music__ctl button{width:44px;height:44px;padding:12px}
+  .dcard__btn{width:100%;text-align:center;padding:16px}
+}

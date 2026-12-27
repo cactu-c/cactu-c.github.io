@@ -12,9 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612052000">
-  <link rel="stylesheet" href="fx.css?v=202612061200">
-  <link rel="stylesheet" href="polish.css?v=202612052000">
+  <link rel="stylesheet" href="style.css?v=202612271500">
+  <link rel="stylesheet" href="fx.css?v=202612271500">
+  <link rel="stylesheet" href="polish.css?v=202612271500">
+  <link rel="stylesheet" href="widgets.css?v=202612271500">
 </head>
 <body>
   <div class="ide" id="top">
@@ -38,13 +39,25 @@
         <button class="kiss hello__couple" type="button" aria-label="send love" title="click me ♥" data-kiss="assets/gifs/bv-close-kiss.gif?v=1" data-h="177" data-cx="62" data-cy="78"><img src="assets/gifs/bv-close-still.gif?v=1" alt=""><span class="kiss__bubble" aria-hidden="true">chu~</span></button>
         <h1 class="hello__cmd"><span class="g">&gt;</span> hello its me <span class="hello__nick" id="nick">cactu_c</span><span class="cursor" aria-hidden="true"></span></h1>
       </div>
-      <p class="hello__role" id="role"><span class="hello__on"><i></i>ONLINE</span></p>
+      <p class="hello__role" id="role"><span class="hello__on" id="sideStatus"><i></i><span>ONLINE</span></span></p>
       <div class="hello__meta">
         <a class="btn2" href="#projects">my projects <span class="arr">↓</span></a>
         <span class="cm" id="tagline">// strawberries · games · cosy chaos</span>
         <span class="cta-wrap"><img class="hello__point" src="assets/gifs/vegeta-point.gif?v=6" alt="" aria-hidden="true"><a class="cta" href="#guestbook"><svg class="cta__ic" viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h8v1h1v1h1v5h-1v1h-1v1H5v1H4v1H3V8H2V7H1V6H0V2h1V1h1z"/><path fill="#3DDC97" d="M3 3h1v1H3zM6 3h1v1H6zM9 3h1v1H9z"/></svg> leave a comment</a></span>
       </div>
     </header>
+
+    <!-- ===== Discord + музыка ===== -->
+    <div class="grid duo">
+      <section class="file" id="status" aria-labelledby="f7">
+        <h2 class="file__tab" id="f7"><span class="v">◆</span> discord.exe</h2>
+        <div class="dcard px" id="dcard"></div>
+      </section>
+      <section class="file" id="playlist" aria-labelledby="f8">
+        <h2 class="file__tab" id="f8"><span class="m">♪</span> playlist.mp3</h2>
+        <div class="music px" id="music" hidden></div>
+      </section>
+    </div>
 
     <!-- ===== три файла ===== -->
     <main class="grid">
@@ -138,10 +151,12 @@
     <button class="veg" type="button" aria-label="Turn Vegeta Super Saiyan" title="click me!"><img src="assets/gifs/vegeta-base.gif" alt=""></button>
   </figure>
 
-  <script src="config.js?v=202612071330"></script>
-  <script src="posts.js?v=202612052000"></script>
-  <script src="script.js?v=202612071330"></script>
-  <script src="secrets.js?v=202612052000"></script>
-  <script src="fx.js?v=202612061700"></script>
+  <script src="config.js?v=202612271500"></script>
+  <script src="posts.js?v=202612271500"></script>
+  <script src="script.js?v=202612271500"></script>
+  <script src="discord.js?v=202612271500"></script>
+  <script src="music.js?v=202612271500"></script>
+  <script src="secrets.js?v=202612271500"></script>
+  <script src="fx.js?v=202612271500"></script>
 </body>
 </html>

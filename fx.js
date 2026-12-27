@@ -36,10 +36,14 @@
         const s = document.createElement('span'); s.className = L[i][0]; s.textContent = L[i][1]; log.appendChild(s);
         i++; bar.style.width = Math.round(i / L.length * 100) + '%';
         setTimeout(step, 150 + Math.random() * 110);
-      } else setTimeout(end, 280);
+      } else {
+        // ждём нажатия: без него браузер не разрешит включить музыку
+        const sk = $('.boot__skip', box); sk.textContent = '\u25B6 PRESS START'; sk.classList.add('is-start');
+      }
     };
     const end = () => {
       if (finished) return; finished = true;
+      dispatchEvent(new Event('cactu:enter'));        // music.js включает музыку
       removeEventListener('keydown', end); box.removeEventListener('click', end);
       box.classList.add('is-out');
       setTimeout(() => {

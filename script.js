@@ -33,7 +33,7 @@
   // ---- hello ----
   const nick = S.nick || 'cactu_c';
   $('nick').textContent = nick; $('hudNick').textContent = nick;
-  if (S.tagline) $('tagline').textContent = S.tagline;
+  if (S.tagline && $('tagline')) $('tagline').textContent = S.tagline;
   const role = $('role');
   if (role) {
     (S.role || []).forEach((r, i) => { if (i) role.appendChild(span('hello__sep', '·')); role.appendChild(el('b', null, r)); });
@@ -73,6 +73,15 @@
   const D = S.discord;
   if (D) { const a = $('discord'); ext(a, D.href); $('dcName').textContent = D.name; $('dcMeta').textContent = D.meta || ''; const ic = $('dcIcon'); ic.src = D.icon || ''; ic.alt = D.name; ic.onerror = () => { ic.style.visibility = 'hidden'; }; }
   else $('discord').hidden = true;
+  // имя, значок и число участников подтягиваются из самого Discord; если не вышло, остаётся то, что в config.js
+  const inv = D && (/discord\.gg\/([\w-]+)/.exec(D.href || '') || [])[1];
+  if (inv) fetch(`https://discord.com/api/v10/invites/${inv}?with_counts=true`).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => {
+    const G = j.guild; if (!G) return;
+    $('dcName').textContent = G.name;
+    $('dcMeta').textContent = `${j.approximate_member_count} members · ${j.approximate_presence_count} online`;
+    if (G.icon) { const ic = $('dcIcon'); ic.style.visibility = ''; ic.src = `https://cdn.discordapp.com/icons/${G.id}/${G.icon}.${G.icon.startsWith('a_') ? 'gif' : 'png'}?size=128`; ic.alt = G.name; }
+  }).catch(() => {});
+
 
   // ---- links.json ----
   const menu = $('menu');

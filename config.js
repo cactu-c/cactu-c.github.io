@@ -20,6 +20,28 @@ window.SITE = {
   // Номера постов, фото из которых НЕ показывать на сайте (номер = конец ссылки t.me/канал/1062)
   tgHide: ["1062"],
 
+  // ---------- DISCORD-ПРОФИЛЬ СО СТАТУСОМ ----------
+  // 1) впиши свой ID (Discord → Настройки → Расширенные → Режим разработчика → клик по нику → Копировать ID)
+  // 2) зайди на сервер https://discord.gg/UrXF2cfJ7F и не выходи: через него сайт видит твой статус
+  // Аватар, рамка, ник и статус берутся из Discord и меняются на сайте сами.
+  discordProfile: {
+    id: "1041320182368436285",
+    name: "cactu_c",
+  },
+
+  // ---------- МУЗЫКА ----------
+  // Одна строка = одна песня, их может быть сколько угодно. Варианты:
+  //   { url: "https://www.youtube.com/watch?v=..." }                              песня с YouTube
+  //   { url: "https://www.youtube.com/playlist?list=..." }                        целый плейлист (открытый или по ссылке)
+  //   { url: "assets/music/song.mp3", title: "...", artist: "...", cover: "assets/music/cover.jpg" }   свой файл
+  music: {
+    autoplay: true,   // включать после «PRESS START»
+    volume: 35,       // громкость на старте, 0-100
+    tracks: [
+      { url: "https://www.youtube.com/watch?v=wCCu3FVIFz0", title: "The Art Of Driving", artist: "Black Box Recorder" },
+    ],
+  },
+
   // Соцсети (иконки). Пустая ссылка = иконка не показывается.
   socials: {
     discord: "https://discord.gg/5zg8QHwAd6",
@@ -34,10 +56,10 @@ window.SITE = {
     github: "",    // пригодится для учёбы/портфолио
   },
 
-  // Твой Discord-сервер (значок берётся с серверов Discord)
+  // Твой Discord-сервер (имя, значок и число участников обновляются сами по ссылке href)
   discord: {
-    name: "Клубнички и Cосиски",
-    meta: "discord server · 41 members",
+    name: "BerryBrat",
+    meta: "discord server",
     href: "https://discord.gg/5zg8QHwAd6",
     icon: "https://cdn.discordapp.com/icons/1330602465438994493/906fd21a939204dde5f02e47d31b7e1d.png?size=128",
   },

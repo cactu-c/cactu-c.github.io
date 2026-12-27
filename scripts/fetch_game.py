@@ -12,6 +12,10 @@ def get(url):
         return r.read()
 
 
+def short(n):
+    return f"{n / 1000:.1f}".rstrip("0").rstrip(".") + "k" if n >= 1000 else str(n)
+
+
 def main():
     place = re.search(r"roblox\.com/games/(\d+)", (ROOT / "config.js").read_text("utf-8")).group(1)
     uni = json.loads(get(f"https://apis.roblox.com/universes/v1/places/{place}/universe"))["universeId"]
@@ -34,8 +38,12 @@ def main():
     for old in PICS.glob("*.jpg"):      # убрала картинку с плейса: исчезнет и с сайта
         if old.name not in names:
             old.unlink()
+    info = json.loads(get(f"https://games.roblox.com/v1/games?universeIds={uni}"))["data"][0]
+    facts = [f"{short(info['visits'])} visits", f"{short(info['favoritedCount'])} favourites",
+             f"up to {info['maxPlayers']} players"]
     OUT.write_text("// собирается сам: scripts/fetch_game.py\nwindow.GAME_SHOTS = "
-                   + json.dumps([f"assets/game/{n}" for n in names]) + ";\n", "utf-8")
+                   + json.dumps([f"assets/game/{n}" for n in names])
+                   + ";\nwindow.GAME_FACTS = " + json.dumps(facts) + ";\n", "utf-8")
     print("картинок:", len(names))
 
 

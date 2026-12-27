@@ -1,11 +1,10 @@
 // ============================================================
-//  🐉 СЕКРЕТЫ САЙТА (6 штук). Найденные хранятся в localStorage посетителя.
+//  🐉 СЕКРЕТЫ САЙТА (5 штук). Найденные хранятся в localStorage посетителя.
 //  vegeta    — клик по Веджите в углу (или набрать «vegeta») → он комментирует
 //  kame      — клик по Kame House внизу (или набрать «kame») → kame-house.html
 //  gravity   — 5 кликов по INSERT COIN (или Konami-код) → гравитационная камера
 //  ssj       — кнопка темы в статус-баре → Super Saiyan тема со вспышкой
 //  scouter   — клик по HI-SCORE → скаутер выдаёт смешные ошибки
-//  tournament— клик по ★ в статус-баре → список достижений
 // ============================================================
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -17,13 +16,10 @@
     gravity: 'Gravity Chamber',
     ssj: 'Saiyan Transformation',
     scouter: 'Scouter Error',
-    tournament: 'Tournament of Power',
   };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
   let found = load();
-  const total = Object.keys(SECRETS).length;
-  const count = () => Object.keys(SECRETS).filter((k) => found[k]).length;
 
   // ---- всплывающее уведомление ----
   let toastT;
@@ -35,23 +31,17 @@
   }
   function unlock(k) {
     if (found[k]) return;
-    found[k] = Date.now(); save(found); updateCounter();
-    toast(`★ secret found: ${SECRETS[k]} (${count()}/${total})`);
+    found[k] = Date.now(); save(found);
+    toast(`★ secret found: ${SECRETS[k]}`);
     if (k === 'kame') showKameTab();
   }
   window.cactuUnlock = unlock;   // для kame-house.html
-
-  // ---- счётчик ★ в статус-баре ----
-  const counter = $('secretsBtn');
-  function updateCounter() { if (counter) counter.textContent = `★ secrets ${count()}/${total}`; }
-  updateCounter();
 
   // ---- набранные слова и Konami-код ----
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let typed = '', kon = [];
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
-    if (e.key === 'Escape') { closePanel(); return; }
     kon = kon.concat(e.key.length === 1 ? e.key.toLowerCase() : e.key).slice(-KONAMI.length);
     if (kon.join() === KONAMI.join()) { kon = []; gravity(); }
     if (e.key.length !== 1) return;
@@ -195,53 +185,6 @@
     power.addEventListener('click', scan); power.addEventListener('keydown', (e) => { if (e.key === 'Enter') scan(); });
   }
 
-  // ================= 6. TOURNAMENT OF POWER =================
-  // посещения
-  const visits = (+localStorage.getItem('cactuVisits') || 0) + 1;
-  try { localStorage.setItem('cactuVisits', visits); } catch (e) {}
-  let kisses = +localStorage.getItem('cactuKisses') || 0;
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.kiss')) { kisses++; try { localStorage.setItem('cactuKisses', kisses); } catch (er) {} } });
-  const h = new Date().getHours();
-  if (h < 5) { found.nightOwl = 1; save(found); }
-  const EXTRA = [
-    ['returning fighter', 'visit the site 3 times', () => visits >= 3],
-    ['love is power', 'click the couple 10 times', () => kisses >= 10],
-    ['words of a warrior', 'leave a comment', () => !!localStorage.getItem('gbLast')],
-    ['night owl', 'visit between 00:00 and 05:00', () => !!found.nightOwl],
-  ];
-  let panel = null;
-  function closePanel() { if (panel) { panel.remove(); panel = null; if (counter) counter.focus(); } }
-  function openPanel() {
-    unlock('tournament');
-    if (panel) return closePanel();
-    panel = document.createElement('div'); panel.className = 'top'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Tournament of Power');
-    const box = document.createElement('div'); box.className = 'top__box'; panel.appendChild(box);
-    const head = document.createElement('div'); head.className = 'top__head';
-    head.innerHTML = '<span><span class="y">▸</span> tournament_of_power.log</span>';
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'top__x'; x.textContent = 'esc ✕'; x.addEventListener('click', closePanel); head.appendChild(x);
-    box.appendChild(head);
-    const row = (ok, name, hint) => {
-      const li = document.createElement('li'); li.className = ok ? 'is-ok' : '';
-      const m = document.createElement('span'); m.className = 'top__mark'; m.textContent = ok ? '★' : '☆';
-      const t = document.createElement('b'); t.textContent = ok ? name : '???';
-      const s = document.createElement('small'); s.textContent = hint;
-      li.append(m, t, s); return li;
-    };
-    const h1 = document.createElement('p'); h1.className = 'cm'; h1.textContent = `// secrets ${count()}/${total}`; box.appendChild(h1);
-    const ul = document.createElement('ul'); ul.className = 'top__list';
-    const HINTS = { vegeta: 'the prince in the corner wants attention', kame: 'someone lives in the house by the sea', gravity: 'insert coin. again. and again…', ssj: 'change your look in the status bar', scouter: 'scan the power in the footer', tournament: 'you are here!' };
-    Object.keys(SECRETS).forEach((k) => ul.appendChild(row(found[k], SECRETS[k], found[k] ? '✓ found' : HINTS[k])));
-    box.appendChild(ul);
-    const h2 = document.createElement('p'); h2.className = 'cm'; h2.textContent = '// achievements'; box.appendChild(h2);
-    const ul2 = document.createElement('ul'); ul2.className = 'top__list';
-    EXTRA.forEach(([n, d, f]) => ul2.appendChild(row(f(), n, d)));
-    box.appendChild(ul2);
-    if (count() === total) { const w = document.createElement('p'); w.className = 'top__win'; w.textContent = '🏆 all secrets found. you are a true saiyan!'; box.appendChild(w); }
-    panel.addEventListener('click', (e) => { if (e.target === panel) closePanel(); });
-    document.body.appendChild(panel); x.focus();
-  }
-  if (counter) counter.addEventListener('click', openPanel);
-
   // подсказка для любопытных в консоли
-  console.log('%c🌵 psst… this site has ' + total + ' secrets. try typing "vegeta".', 'color:#F5C451;font:12px monospace');
+  console.log('%c🌵 psst… this site has a few secrets. try typing "vegeta".', 'color:#F5C451;font:12px monospace');
 })();

@@ -85,3 +85,47 @@
   .music__cover{width:auto;height:210px} .music__ctl button{width:44px;height:44px;padding:12px}
   .dcard__btn{width:100%;text-align:center;padding:16px}
 }
+
+/* ---------- компактный размер карточек ---------- */
+.duo .file{padding-top:18px;padding-bottom:20px}
+.duo .file__tab{margin-bottom:12px}
+.px{padding:12px}
+.dcard{display:flex;flex-direction:column;justify-content:center}
+.dcard__head{flex-wrap:nowrap;gap:12px}
+.dcard__av{width:60px;height:60px;margin:6px}
+.dot{width:12px;height:12px;box-shadow:0 0 0 3px var(--ed2)}
+.dcard__who{min-width:0}
+.dcard__who b{font-size:12px}
+.dcard__who span{font-size:12px}
+.dcard__cs{margin:0;font-size:13px} .dcard__cs img{height:20px}
+.dcard__btn{flex:none;padding:10px;font-size:9px}
+.dcard__none{margin:8px 0 0 6px;font-size:12px}
+.dcard__acts{gap:10px;margin-top:10px;padding-top:10px;border-top-width:2px}
+.act{gap:12px} .act__pic{width:40px;height:40px;font-size:14px}
+.act__txt b{font-size:13px} .act__txt small,.act__txt span{font-size:12px;line-height:1.45} .act__time{font-size:9px}
+.music{grid-template-columns:120px minmax(0,1fr);gap:0 18px}
+.music__cover{width:112px;height:112px}
+.music__body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center}
+.music__body > *{grid-column:1 / -1}
+.music__body > .music__now{grid-column:1;grid-row:1;align-self:end;font-size:8px}
+.music__body > .eq{grid-column:2;grid-row:1 / span 3;width:128px;height:24px;margin:0 0 0 12px;align-self:center;object-position:100% 100%}
+.music__body > .music__t{grid-column:1;grid-row:2;margin-top:6px;font-size:11px;-webkit-line-clamp:1}
+.music__body > .music__a{grid-column:1;grid-row:3;font-size:12px;min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music__seek{height:22px;font-size:11px}
+.music input::-webkit-slider-runnable-track{height:8px} .music input::-moz-range-track{height:8px}
+.music__seek input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-4px} .music__seek input::-moz-range-thumb{width:16px;height:16px}
+.music__vol::-webkit-slider-thumb{height:14px;margin-top:-3px} .music__vol::-moz-range-thumb{height:14px}
+.music__ctl{gap:6px;margin-top:2px}
+.music__ctl button{width:30px;height:30px;padding:7px} .music__ctl .music__play{width:38px;padding:7px 11px}
+.music__ctl svg{width:16px;height:16px} .music__vol{width:72px}
+.music__list{margin-top:12px;padding-top:8px;border-top-width:2px;max-height:150px} .music__list button{padding:6px 8px;font-size:13px}
+@media (max-width:640px){
+  .dcard__btn{width:auto;padding:14px 10px}
+  .music{grid-template-columns:96px minmax(0,1fr);gap:0 14px} .music__cover{width:88px;height:88px;align-self:start}
+  .music__body > .eq{display:none} .music__ctl{gap:8px;margin-top:6px}
+  .music__ctl button,.music__ctl .music__play{width:40px;height:40px;padding:12px} .music__vol{display:none}
+}
+@media (max-width:1100px){.music__body > .eq{display:none}}
+@media (min-width:761px) and (max-width:1000px){
+  .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)} .duo .file{padding-left:20px;padding-right:20px} .duo .file:first-child{border-right:1px solid var(--line)}
+}

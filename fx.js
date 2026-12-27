@@ -167,7 +167,7 @@
     const bar = document.createElement('div'); bar.className = 'scrollbar'; bar.setAttribute('aria-hidden', 'true'); body.appendChild(bar);
     const tabs = $$('.tabs .tab');
     const secs = tabs.map((t) => document.getElementById(t.getAttribute('href').slice(1))).filter(Boolean);
-    let ticking = false;
+    let ticking = false, want = location.hash.slice(1), moved = false;
     const upd = () => {
       ticking = false;
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -181,9 +181,25 @@
         if (top < 140) cur = s;
       });
       if (max - scrollY < 4) cur = secs[secs.length - 1];
+      // links и telegram стоят рядом: подсвечиваем тот, который выбрали
+      const w = want && secs.find((s) => s.id === want);
+      if (w && cur && Math.abs(w.getBoundingClientRect().top - cur.getBoundingClientRect().top) < 6) cur = w;
       tabs.forEach((t) => t.classList.toggle('is-on', cur && t.getAttribute('href') === '#' + cur.id));
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    tabs.forEach((t) => t.addEventListener('click', () => { want = t.getAttribute('href').slice(1); moved = true; upd(); }));
+    addEventListener('hashchange', () => { want = location.hash.slice(1); upd(); });
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { if (!body.classList.contains('is-booting')) moved = true; }, { passive: true }));
+    // блоки догружаются и сдвигают страницу: держим открытую по ссылке секцию на месте, пока её не начали листать
+    let t0 = performance.now();
+    const hold = () => {
+      const s = want && !moved && (body.classList.contains('is-booting') || performance.now() - t0 < 6000) && secs.find((x) => x.id === want);
+      if (s) s.scrollIntoView({ behavior: 'instant' });
+      upd();
+    };
+    new ResizeObserver(hold).observe(body);
+    addEventListener('load', hold);
+    addEventListener('cactu:enter', () => { t0 = performance.now(); setTimeout(hold, 560); });
     upd();
   }
 

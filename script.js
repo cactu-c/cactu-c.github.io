@@ -144,12 +144,12 @@
     card.appendChild(top);
     card.appendChild(el('h3', 'pj__name', p.name || ''));
     if (p.desc) card.appendChild(el('p', 'pj__desc', p.desc));
-    if ((p.facts || []).length) { const f = el('ul', 'pj__facts'); p.facts.forEach((t) => f.appendChild(el('li', null, t))); card.appendChild(f); }
+    if ((p.facts || []).length) { const f = el('ul', 'pj__facts'); (window.GAME_FACTS || p.facts).forEach((t) => f.appendChild(el('li', null, t))); card.appendChild(f); }
     if (p.shot) { const f = el('figure', 'pj__shot'), i = el('img'); i.alt = 'pictures of ' + p.name; tv(f, i, p.shot); f.append(i, span('tv__ant'), span('tv__knobs'), span('tv__foot tv__foot--l'), span('tv__foot tv__foot--r')); card.appendChild(f); card.classList.add('has-shot'); }
     const tags = el('ul', 'pj__tags');
     (p.tags || []).forEach((t) => tags.appendChild(el('li', null, t)));
     card.appendChild(tags);
-    if (p.href) { const a = el('a', 'pj__go', 'play'); ext(a, p.href); card.appendChild(a); }
+    if (p.href) { const a = el('a', 'pj__go', 'play on roblox'); ext(a, p.href); card.appendChild(a); }
     proj.appendChild(card);
   });
   if (!proj.children.length) $('projects').hidden = true;

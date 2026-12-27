@@ -11,7 +11,7 @@
   const place = (e, x, y, w, h) => { e.style.cssText += `left:${x / 2.64}%;top:${y / 1.16}%;width:${w / 2.64}%;height:${h / 1.16}%`; return e; };
   const pic = (c, src, ...b) => { const i = place(el('img', c), ...b); i.src = src; i.alt = ''; i.loading = 'lazy'; room.appendChild(i); return i; };
 
-  const base = el('img', 'room__bg'); base.src = 'assets/decor/room.png?v=1'; base.alt = ''; room.appendChild(base);
+  const base = el('img', 'room__bg'); base.src = 'assets/decor/room.png?v=1'; base.alt = 'pixel art of my room: a desk, a record player, a TV, bookshelves and Bret the raccoon'; room.appendChild(base);
   pic('room__poster', gif('city-hunter'), 18, 11, 30, 18);
   pic('room__poster', gif('super-sonico'), 178, 14, 30, 18);
   const code = place(el('div', 'room__code'), 27, 39, 28, 15); for (let i = 0; i < 5; i++) code.appendChild(el('i')); room.appendChild(code);

@@ -18,7 +18,7 @@
   let last = -1, line = -1, hideT, busy = false;
 
   function show() {
-    if (document.hidden || document.body.classList.contains('is-booting')) return later(show, 4);
+    if (document.hidden || window.bretWalks || document.body.classList.contains('is-booting')) return later(show, 4);
     // только то, что сейчас видно на экране, и не то же место подряд
     const ok = SPOTS.map((s, i) => [i, document.querySelector(s[0])]).filter(([i, el]) => {
       if (!el || i === last) return false;

@@ -13,6 +13,12 @@ window.SITE = {
 
   // Фото-аватар: положи файл в assets/photos/ и впиши имя. Пусто = рисованный кактус.
   avatar: "assets/photos/me.jpg",
+  // стопка полароидов в «about me»: картинка и подпись (коротко)
+  photos: [
+    { src: "assets/photos/me.jpg", text: "me ♥" },
+    { src: "assets/game/76772179223280.jpg", text: "my game" },
+    { src: "assets/gifs/vinyl-px.gif", text: "vinyl" },
+  ],
 
   // Telegram-КАНАЛ для ленты постов (публичный, без @). Пусто = примеры.
   telegramChannel: "MartinsMommy",

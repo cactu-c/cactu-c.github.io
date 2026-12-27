@@ -41,7 +41,17 @@
   }
   $('about').textContent = S.about || '';
   $('year').textContent = new Date().getFullYear();
-  if (S.avatar) { const a = $('avatar'); a.querySelector('svg')?.remove(); const img = el('img'); img.src = S.avatar; img.alt = nick; a.prepend(img); }
+  if (S.avatar) { const a = $('avatar'); a.querySelector('svg')?.remove(); const img = el('img'); img.src = S.avatar; img.alt = nick; a.prepend(img);
+    // стопка полароидов: клик показывает следующее фото (список photos в config.js)
+    const ph = (S.photos || []).length ? S.photos : [{ src: S.avatar, text: 'me ♥' }]; let n = 0;
+    const put = () => { img.src = ph[n].src; img.alt = ph[n].text; a.dataset.text = ph[n].text; };
+    put();
+    if (ph.length > 1) {
+      a.classList.add('is-stack'); a.tabIndex = 0; a.setAttribute('role', 'button'); a.title = 'next photo';
+      ph.slice(1).forEach((p) => { new Image().src = p.src; });
+      const next = () => { if (a.classList.contains('is-flip')) return; a.classList.add('is-flip'); setTimeout(() => { n = (n + 1) % ph.length; put(); }, 200); setTimeout(() => a.classList.remove('is-flip'), 420); };
+      a.addEventListener('click', next); a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+    } }
 
   // ---- player.js (подсветка синтаксиса руками) ----
   const code = $('playerCode');

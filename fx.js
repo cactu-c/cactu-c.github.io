@@ -148,7 +148,7 @@
   // ---------- 5. 3D-наклон карточек ----------
   function tilt() {
     if (reduce || matchMedia('(hover: none)').matches) return;
-    $$('.pj, .tile, .discord').forEach((card) => {
+    $$('.tile, .discord').forEach((card) => {
       card.classList.add('tilt');
       const MAX = card.classList.contains('discord') ? 4 : 8;
       card.addEventListener('pointermove', (e) => {

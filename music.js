@@ -71,9 +71,7 @@
       b.append(n, s, a); b.onclick = () => go(i, true); li.appendChild(b); list.appendChild(li);
     });
   }
-  let artT;
   function state(on) {
-    clearTimeout(artT); on ? artT = setTimeout(() => root.classList.add('is-video'), 4000) : root.classList.remove('is-video');
     playing = on; root.classList.toggle('is-playing', on); $('.music__now').textContent = on ? 'NOW PLAYING' : 'PAUSED';
     btn('play').innerHTML = icon(on ? 'pause' : 'play'); btn('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
   }
@@ -141,6 +139,7 @@
 
   audio.onplay = () => { fails = 0; state(true); }; audio.onpause = () => { if (T().src) state(false); };
   audio.onended = () => go(cur + 1, true); audio.onerror = () => { if (T().src) failed(); };
+  $('.music__cover').onclick = toggle;   // клик по обложке: пауза / играть
   btn('play').onclick = toggle; btn('prev').onclick = () => go(cur - 1, true); btn('next').onclick = () => go(cur + 1, true);
   btn('mute').onclick = () => { muted = !muted; volume(); }; vol.oninput = () => { muted = false; volume(); };
   const dur = () => (T().src ? audio.duration : ready && yt.getDuration ? yt.getDuration() : 0) || 0;

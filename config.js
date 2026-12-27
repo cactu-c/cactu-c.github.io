@@ -90,7 +90,7 @@ window.SITE = {
 
   // my_interests/  — свой файл: { src, name, px:true если уже пиксельная }, с GIPHY: { giphy: "ID", name }
   gifs: [
-    { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "bulma vs vegeta", px: true },
+    { src: "assets/gifs/bulma-vs-vegeta-px.gif", name: "dragon ball", px: true },
     { src: "assets/gifs/city-hunter-px.gif?v=2", name: "city hunter", px: true },
     { src: "assets/gifs/vinyl-px.gif", name: "vinyl records", px: true },
     { src: "assets/gifs/super-sonico-px.gif", name: "super sonico", px: true },

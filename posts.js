@@ -3,8 +3,15 @@ window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
   "subscribers": "6",
-  "updated": "2026-12-27T16:53:33.061658+00:00",
+  "updated": "2026-12-27T19:50:03.435079+00:00",
   "posts": [
+    {
+      "date": "2026-12-27T17:39:58+00:00",
+      "text": "И это же ИИ видео…  выглядит как анимация настоящая, есть погрешности но все же",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1100",
+      "photo": ""
+    },
     {
       "date": "2026-12-26T01:32:29+00:00",
       "text": "Могаю всех лошков",
@@ -141,13 +148,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1078",
       "photo": "assets/tg/1078-1.jpg"
-    },
-    {
-      "date": "2026-12-07T20:20:18+00:00",
-      "text": "Все сайаны в Драган Болле буквально (даже своя принцесса есть):",
-      "photos": [],
-      "url": "https://t.me/MartinsMommy/1077",
-      "photo": ""
     }
   ]
 };

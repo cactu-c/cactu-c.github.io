@@ -139,3 +139,15 @@ body{background-image:url(assets/decor/pattern.png?p4);background-size:360px 288
 .log a,.log a.has-th{padding:10px 12px;border-radius:0;background:var(--ed2);box-shadow:0 -4px 0 var(--line),0 4px 0 var(--line),-4px 0 0 var(--line),4px 0 0 var(--line)}
 .log a:hover,.log a:focus-visible{background:var(--ed3)}
 .tgdot{grid-row:span 2;width:22px;height:16px;margin-top:4px;background:url(assets/decor/i-mail.png) 0 0/22px 16px no-repeat;image-rendering:pixelated}
+
+/* наведение: рамка как у гифок */
+.cta,.btn2,.pj__go,.dcard__btn,.gb__send,.socials a,.links .lwin,.discord,.log a,.status .sbtn,.status .blink,.gb__all,#db .reelnav button{transition:box-shadow .12s,transform .12s,background-color .12s}
+@media(hover:hover){
+.cta:hover,.btn2:hover,.pj__go:hover,.dcard__btn:hover,.gb__send:hover,.socials a:hover{--k:var(--m)}
+.links .lwin:hover,.discord:hover,.log a:hover,.status .sbtn:hover,.status .blink:hover,.gb__all:hover{box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m)}
+#db .reelnav button:hover{box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m),inset -4px -4px 0 rgba(0,0,0,.16)}
+}
+.cta:focus-visible,.btn2:focus-visible,.pj__go:focus-visible,.dcard__btn:focus-visible,.socials a:focus-visible{--k:var(--m)}
+.links .lwin:focus-visible,.discord:focus-visible,.log a:focus-visible,.status .sbtn:focus-visible,.status .blink:focus-visible,.gb__all:focus-visible{box-shadow:0 -4px 0 var(--m),0 4px 0 var(--m),-4px 0 0 var(--m),4px 0 0 var(--m)}
+.pj__go:hover{outline:0;filter:none}
+@media(hover:hover){.music__ctl button:not(:disabled):hover{box-shadow:0 0 0 3px var(--m)}}

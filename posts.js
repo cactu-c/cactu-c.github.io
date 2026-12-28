@@ -3,8 +3,15 @@ window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
   "subscribers": "6",
-  "updated": "2026-12-28T11:34:15.158313+00:00",
+  "updated": "2026-12-28T22:29:48.345823+00:00",
   "posts": [
+    {
+      "date": "2026-12-28T22:15:27+00:00",
+      "text": "Обе истории довели меня до слез",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1101",
+      "photo": ""
+    },
     {
       "date": "2026-12-27T17:39:58+00:00",
       "text": "И это же ИИ видео…  выглядит как анимация настоящая, есть погрешности но все же",
@@ -139,15 +146,6 @@ window.POSTS = {
       ],
       "url": "https://t.me/MartinsMommy/1079",
       "photo": "assets/tg/1079-1.jpg"
-    },
-    {
-      "date": "2026-12-08T17:13:09+00:00",
-      "text": "Никто про Ваню не забыл? Я вот забыла, лил",
-      "photos": [
-        "assets/tg/1078-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1078",
-      "photo": "assets/tg/1078-1.jpg"
     }
   ]
 };

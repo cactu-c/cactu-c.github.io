@@ -3,8 +3,15 @@ window.POSTS = {
   "demo": false,
   "channel": "MartinsMommy",
   "subscribers": "6",
-  "updated": "2026-12-30T06:32:46.310590+00:00",
+  "updated": "2026-12-30T18:51:47.579809+00:00",
   "posts": [
+    {
+      "date": "2026-12-30T17:37:48+00:00",
+      "text": "Битва за последний бутерброд с икрой",
+      "photos": [],
+      "url": "https://t.me/MartinsMommy/1107",
+      "photo": ""
+    },
     {
       "date": "2026-12-29T22:18:08+00:00",
       "text": "@Gozilla_bot",
@@ -137,15 +144,6 @@ window.POSTS = {
       "photos": [],
       "url": "https://t.me/MartinsMommy/1086",
       "photo": ""
-    },
-    {
-      "date": "2026-12-16T10:33:38+00:00",
-      "text": "Зато какие ручки золотые у кактуса, к чему не прикоснусь сделаю все прекрасным \n\nНо говно не изменишь, оно и останется говном))",
-      "photos": [
-        "assets/tg/1085-1.jpg"
-      ],
-      "url": "https://t.me/MartinsMommy/1085",
-      "photo": "assets/tg/1085-1.jpg"
     }
   ]
 };
